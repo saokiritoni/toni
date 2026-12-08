@@ -10,7 +10,9 @@ assets/_reference/
 
 # 도구·에이전트 설정
 .agents/
-.claude/
+.claude/*
+# 포트폴리오 문안 스킬은 저장소에 남긴다
+!.claude/skills/
 .codex/
 .cursor/
 .idea/
