@@ -39,11 +39,11 @@ export const FEATURED: FeaturedProject = {
   period: '2026.05 – 현재',
   tech: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'TypeScript', 'React'],
   title: 'AdOnChat',
-  overview: '광고 매체 계정을 연동해 대량 광고 작업을 처리하고, 자연어 대화로 광고 데이터를 분석하는 B2B 광고 운영 솔루션',
+  overview: '광고 계정을 연동해 대량 광고 작업을 처리하고, 자연어로 광고 데이터를 조회하고 분석하는 B2B 광고 운영 솔루션',
   points: [
-    '긴 채팅의 최신 메시지 표시 시간을 3.58초에서 0.20초로 단축',
-    '공통 감사 이력 구조 설계와 운영자 최소 인원 보장',
-    'Google Ads 조회 명세 검증과 승인 요청 실행 구조 구현',
+    '운영 감시 보강과 실제 메모리 장애 원인 추적',
+    'Google Ads 동적 조회와 단계별 응답 검증',
+    '긴 채팅의 최신 메시지 표시 시간 단축',
   ],
 }
 

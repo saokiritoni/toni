@@ -3,30 +3,18 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import PixelArt from '../components/PixelArt'
 import { PROJECT_PIXELS } from '../data/pixels'
 import { FEATURED } from '../data/projects'
-import { ADONCHAT_GROUPS, ADONCHAT_OVERVIEW } from '../details/adonchatCases'
+import { ADONCHAT_GROUPS, ADONCHAT_OVERVIEW, ADONCHAT_SCOPE } from '../details/adonchatCases'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
 
-const caseId = (group: string, i: number) => `${group}-${i + 1}`
-const supportId = (group: string, i: number) => `${group}-s${i + 1}`
-
-/** 목차 항목. 묶음마다 대표 사례와 보조 사례(minor)의 제목을 올린다. 짧은 보충은 올리지 않는다. 좁은 화면에서는 대표 사례만 보인다 */
+/** 목차 항목. 묶음마다 사례 제목을 올린다 */
 const TOC = ADONCHAT_GROUPS.map((g) => ({
   key: g.key,
   label: g.label,
-  items: [
-    ...g.parts.map((part, i) => ({
-      id: caseId(g.key, i),
-      title: part.title,
-      minor: false,
-    })),
-    ...(g.support ?? []).map((c, i) => ({
-      id: supportId(g.key, i),
-      title: c.title,
-      minor: true,
-    })),
-  ],
+  items: g.parts.map((part) => ({ id: part.id, title: part.title })),
 }))
 const CASE_IDS = TOC.flatMap((g) => g.items.map((it) => it.id))
+/** 예전 Backend 사례 주소(감사 이력, 운영자 강등, 인증정보 중복 등록). 세 사례를 합친 데이터 정합성과 감사 이력 사례로 옮긴다 */
+const LEGACY_IDS: Record<string, string> = { 'be-1': 'be-data', 'be-s1': 'be-data', 'be-s2': 'be-data' }
 
 /**
  * 목차에서 지금 읽는 사례를 표시한다. 화면 위쪽 1/3 선을 지난 마지막 사례가 지금 읽는 사례이고,
@@ -85,10 +73,13 @@ function useCurrentCase() {
     }, 50)
   }, [])
 
-  // 주소에 사례 해시를 달고 바로 들어오면, 페이지 청크를 그린 뒤 그 사례로 옮긴다
+  // 주소에 사례 해시를 달고 바로 들어오면, 페이지 청크를 그린 뒤 그 사례로 옮긴다. 예전 사례 주소는 합쳐진 사례로 바꾼다
   useEffect(() => {
-    const id = window.location.hash.slice(1)
-    if (id && CASE_IDS.includes(id)) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    const hash = window.location.hash.slice(1)
+    const id = LEGACY_IDS[hash] ?? hash
+    if (!id || !CASE_IDS.includes(id)) return
+    if (id !== hash) window.history.replaceState(window.history.state, '', `#${id}`)
+    document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
   }, [])
 
   return [current, jumpTo] as const
@@ -96,7 +87,7 @@ function useCurrentCase() {
 
 /**
  * AdOnChat 상세 페이지. 사례가 많아 모달 대신 한 페이지에 두고, 데스크톱에서는 왼쪽에 사례 목차를 고정한다.
- * 묶음마다 대표 사례, 보조 사례, 짧은 보충 순서로 둔다. 사례 본문은 접지 않고 구현 상세만 접는다.
+ * 사례 본문은 접지 않고 구현 상세만 접는다.
  */
 export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
   const p = FEATURED
@@ -135,6 +126,7 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
             {p.period} / {p.role}
           </p>
           <p className="pd-p pp-overview">{ADONCHAT_OVERVIEW}</p>
+          <p className="pd-p pp-overview">{ADONCHAT_SCOPE}</p>
         </header>
 
         <div className="pp-layout">
@@ -143,10 +135,10 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
               <div key={g.key}>
                 <span className="pp-toc-group">{g.label}</span>
                 <ol>
-                  {g.items.map(({ id, title, minor }) => {
+                  {g.items.map(({ id, title }) => {
                     const isCurrent = current === id
                     return (
-                      <li key={id} className={minor ? 'is-minor' : undefined}>
+                      <li key={id}>
                         <a
                           href={`#${id}`}
                           className={isCurrent ? 'is-current' : undefined}
@@ -180,25 +172,11 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
                     </Tag>
                   ))}
                 </div>
-                {g.parts.map((part, i) => (
-                  <article key={part.title} className="pp-case" id={caseId(g.key, i)} tabIndex={-1}>
+                {g.parts.map((part) => (
+                  <article key={part.id} className="pp-case" id={part.id} tabIndex={-1}>
                     <h3 className="pp-case-title">{part.title}</h3>
                     {part.content}
                   </article>
-                ))}
-                {/* 보조 사례는 대표 사례보다 작은 제목과 짧은 문단으로 둔다 */}
-                {g.support?.map((c, i) => (
-                  <article key={c.title} className="pp-support" id={supportId(g.key, i)} tabIndex={-1}>
-                    <h3 className="pp-support-title">{c.title}</h3>
-                    {c.body}
-                  </article>
-                ))}
-                {/* 짧은 보충은 목차에 올리지 않고, 본문 크기의 제목과 한 문단만 둔다 */}
-                {g.notes?.map((n) => (
-                  <section key={n.title} className="pp-note" aria-label={n.title}>
-                    <h3 className="pp-note-title">{n.title}</h3>
-                    <p className="pd-p">{n.body}</p>
-                  </section>
                 ))}
               </section>
             ))}
