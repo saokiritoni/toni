@@ -220,7 +220,7 @@ main > .section{border-top:1px solid var(--border)}
 .pcard-feat .project-org{color:var(--accent);font-weight:600}
 .pcard-feat .feat-title{font-family:var(--f-display);font-size:var(--fs-h2);font-weight:700;letter-spacing:-.04em;line-height:1.2;color:var(--text)}
 .feat-catch{margin-top:6px;font-size:var(--fs-lead);font-weight:500;letter-spacing:-.01em;line-height:1.5;color:var(--text-body);word-break:keep-all}
-.feat-period{margin-top:6px;font-size:var(--fs-caption);color:var(--text-dim)}
+.feat-period{margin-top:12px;font-size:var(--fs-caption);color:var(--text-dim)}
 /* 카드 전체가 눌린다는 표시. 실제 링크는 제목이고, 이 버튼 모양은 hover 때 함께 진해진다 */
 .feat-cta{flex:none;display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;
   background:var(--accent-soft);color:var(--on-accent);transition:background-color var(--m-fast) var(--ease)}
@@ -509,11 +509,11 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .pp{padding:112px 0 136px;min-height:100vh} /* 아래 여백은 떠 있는 목록 버튼이 본문 끝을 가리지 않게 한다 */
 /* 머리: 색 띠 없이 개발한 곳, 제목, 부제, 기간과 역할, 소개를 글자 위계로만 나눈다 */
 .pp-intro{padding-bottom:40px;margin-bottom:48px;border-bottom:1px solid var(--border)}
-.pp-hero{margin:0 0 14px}
+.pp-hero{margin:0 0 12px}
 .pp-org{display:block;margin-bottom:2px;font-size:var(--fs-small);font-weight:600;color:var(--accent)}
 .pp-title{font-family:var(--f-display);font-size:clamp(38px,6.4vw,60px);font-weight:700;letter-spacing:-.045em;line-height:1.08;color:var(--text)}
-.pp-catch{font-size:var(--fs-h4);line-height:1.5;color:var(--text);margin-bottom:6px;word-break:keep-all}
-.pp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:var(--fs-small);color:var(--text-dim);margin-bottom:20px}
+.pp-catch{font-size:var(--fs-h4);line-height:1.5;color:var(--text);margin-bottom:12px;word-break:keep-all}
+.pp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:var(--fs-small);color:var(--text-dim);margin-bottom:28px}
 .pp-scope{max-width:760px;margin:0;padding-left:20px;list-style:disc;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-body);line-height:1.75;color:var(--text-body);word-break:keep-all}
 .pp-scope li::marker{color:var(--text-dim)}
 .pp-scope strong{font-weight:700;color:var(--text);margin-right:4px}
@@ -542,7 +542,7 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .pp-summary p{font-size:var(--fs-ui);line-height:1.7;color:var(--text-body);word-break:keep-all;text-wrap:pretty}
 .pp-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
 /* 데스크톱 목차: 상자 없이 세로선과 현재 항목 표시만 두어 본문보다 눈에 덜 띄게 한다 */
-.pp-toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px;font-size:var(--fs-small)}
+.pp-toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:28px;font-size:var(--fs-small)}
 .pp-toc-group{display:block;font-size:var(--fs-caption);font-weight:600;color:var(--text-dim);margin-bottom:6px}
 .pp-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
 .pp-toc a{display:block;margin-left:-1px;padding:5px 0 5px 12px;border-left:2px solid transparent;line-height:1.45;color:var(--text-dim);word-break:keep-all}
@@ -557,14 +557,17 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .pp-body .pd-ba{grid-template-columns:1fr;gap:20px}
 .pp-body .pd-ba .ba-col + .ba-col.after::before{display:none}
 /* 글자 크기 위계: 묶음 제목 32 > 사례 제목 24 > 항목 제목 19 > 본문 16 > 구분 라벨과 측정 조건 13 */
-.pp-group + .pp-group{margin-top:112px}
+/* 간격 위계: 묶음 사이(168) > 사례 사이(약 105) > 묶음 머리와 첫 사례(약 85) > 소제목 사이(48) > 문단 사이(12).
+   가까운 요소일수록 좁게 둬서 간격만으로 관계가 읽히게 한다 */
+.pp-group + .pp-group{margin-top:168px}
 .pp-group-title{font-family:var(--f-display);font-size:var(--fs-h1);font-weight:700;letter-spacing:-.04em;line-height:1.2;margin-bottom:16px}
-.pp-group-intro{margin-bottom:18px}
+.pp-group-intro{margin-bottom:12px}
 /* 목차로 옮겨 온 제목이 고정 헤더(64px)에 가리지 않도록 위쪽 여유를 둔다 */
 .pp-case{scroll-margin-top:96px}
 /* 목차로 옮긴 초점은 읽는 위치만 알리므로 사례 전체에 테두리를 그리지 않는다 */
 .pp-case:focus{outline:none}
-.pp-case{margin-top:48px;padding-top:44px;border-top:1px solid var(--border)}
+.pp-case{margin-top:56px;padding-top:48px;border-top:1px solid var(--border)}
+.pp-group > .chips + .pp-case,.pp-group > .pp-group-intro + .pp-case{margin-top:36px;padding-top:48px}
 .pp-case-title{font-family:var(--f-display);font-size:var(--fs-h3);font-weight:700;letter-spacing:-.035em;line-height:1.35;margin-bottom:24px;word-break:keep-all}
 /* 한 사례 안의 소주제(데이터 정합성과 감사 이력). 사례 제목보다 한 단계 낮추고, 소주제 사이 간격을 문단 사이보다 크게 둔다 */
 .pp-case-sub{font-family:var(--f-display);font-size:var(--fs-h4);font-weight:700;letter-spacing:-.025em;line-height:1.4;margin:48px 0 10px;color:var(--text);word-break:keep-all}
@@ -690,6 +693,9 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
   .pp-summary li{grid-template-columns:minmax(0,1fr);row-gap:2px}
   /* 좁은 화면에서는 목차가 본문 위에 놓이므로 고정하지 않고, 아래 구분선으로만 본문과 나눈다 */
   .pp-toc{position:static;gap:14px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+  .pp-group + .pp-group{margin-top:120px}
+  .pp-case{margin-top:44px;padding-top:40px}
+  .pp-group > .chips + .pp-case,.pp-group > .pp-group-intro + .pp-case{margin-top:28px;padding-top:40px}
 }
 @media (max-width:768px){
   .hero{padding:128px 0 80px}
