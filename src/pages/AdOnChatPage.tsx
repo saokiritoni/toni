@@ -127,8 +127,8 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
               </li>
             ))}
           </ul>
-          {/* AI 가 사례 다섯 개를 한 줄씩 줄인 요약. 처음에는 펼쳐 두고, 제목을 눌러 접고 펼친다. 항목을 누르면 그 사례로 옮긴다 */}
-          <details className="pp-summary" open>
+          {/* AI 가 사례 다섯 개를 한 줄씩 줄인 요약. 처음에는 접어 두고, 제목을 눌러 접고 펼친다. 항목을 누르면 그 사례로 옮긴다 */}
+          <details className="pp-summary">
             <summary className="pp-summary-title">
               {/* AI 가 쓴 글임을 알리는 반짝임 아이콘. 장식 아이콘 금지 규칙의 예외로 사용자가 요청했다 */}
               <svg className="pp-summary-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
