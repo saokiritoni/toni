@@ -64,7 +64,6 @@ export default function AdAnalyticsDetail() {
       <div className="pd-block">
         <h4>진행한 일</h4>
         <WorkParts
-          allOpen
           parts={[
             {
               title: '조회 반복 횟수 제한',

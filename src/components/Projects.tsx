@@ -4,17 +4,9 @@ import { RoleChips, TechChips } from './Chips'
 
 type OpenHandler = (key: ProjectKey) => void
 
-/** 카드를 누르면 상세가 열린다는 표시. 카드 전체가 눌리므로 글자만 보여 준다 */
-function MoreLabel() {
-  return (
-    <span className="card-more" aria-hidden="true">
-      자세히 보기 <span className="card-more-arrow">→</span>
-    </span>
-  )
-}
-
 /**
  * AdOnChat 카드. 상세 페이지로 옮겨 가므로 제목을 실제 링크(<a href>)로 두고, 링크의 ::after 가 카드 전체를 덮어 어디를 눌러도 이동한다.
+ * 위에는 소개와 오른쪽 ↗ 아이콘 버튼, 아래에는 영역별 요약 세 칸을 둔다. 버튼은 카드 전체가 눌린다는 표시일 뿐이라 화면 낭독기에서는 숨긴다.
  * 새 탭 열기(Ctrl, Cmd, Shift, 가운데 버튼)는 브라우저에 맡긴다.
  */
 function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
@@ -26,41 +18,40 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
   }
   return (
     <article className="pcard pcard-feat" data-reveal>
-      <div className="feat-panel">
-        <div className="feat-heading">
+      <div className="feat-head">
+        <div className="feat-intro">
           <span className="project-org">{p.org}</span>
           <h3 className="feat-title">
             <a className="pcard-link" href="/projects/adonchat" onClick={onClick}>
               {p.title}
             </a>
           </h3>
-        </div>
-        <p className="feat-catch">{p.catch}</p>
-        {/* 바닥 줄에 기간과 이동 표시를 함께 둔다. 오른쪽은 영역별 요약만 두어 두 열의 바닥을 맞출 필요가 없다 */}
-        <div className="feat-foot">
+          <p className="feat-catch">{p.catch}</p>
           <p className="feat-period">{p.period}</p>
-          <MoreLabel />
         </div>
+        <span className="feat-cta" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 17 17 7M9 7h8v8" />
+          </svg>
+        </span>
       </div>
-      <div className="feat-body">
-        {/* 소개는 왼쪽 부제가 맡으므로, 오른쪽에는 영역마다 맡은 일과 그 영역의 기술만 둔다 */}
-        <ul className="feat-points">
-          {p.points.map((pt) => (
-            <li key={pt.label}>
-              <strong className="feat-point-label">{pt.label}</strong>
-              <span className="feat-point-text">{pt.text}</span>
-              <TechChips tech={pt.tech} className="feat-chips" />
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* 영역마다 맡은 일과 그 영역의 기술을 한 칸씩 나란히 둔다 */}
+      <ul className="feat-points">
+        {p.points.map((pt) => (
+          <li key={pt.label}>
+            <strong className="feat-point-label">{pt.label}</strong>
+            <span className="feat-point-text">{pt.text}</span>
+            <TechChips tech={pt.tech} className="feat-chips" />
+          </li>
+        ))}
+      </ul>
     </article>
   )
 }
 
 /**
  * 그 밖의 프로젝트 목록의 한 줄. 제목을 <button> 으로 두고, 버튼의 ::after 가 줄 전체를 덮어 상세 모달을 연다.
- * 줄 사이는 가는 구분선으로 나누고, 누를 수 있다는 표시는 hover 때의 옅은 면과 오른쪽 화살표로 준다.
+ * 줄 사이는 가는 구분선으로 나누고, 누를 수 있다는 표시는 화살표 없이 hover 때의 옅은 면과 제목 색으로 준다.
  */
 function OtherRow({ project: p, onOpen }: { project: OtherProject; onOpen: OpenHandler }) {
   return (
@@ -91,7 +82,6 @@ function OtherRow({ project: p, onOpen }: { project: OtherProject; onOpen: OpenH
         </p>
         <TechChips tech={p.stack} className="orow-stack" />
       </div>
-      <span className="orow-arrow" aria-hidden="true">→</span>
     </li>
   )
 }
