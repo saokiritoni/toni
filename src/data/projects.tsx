@@ -11,7 +11,8 @@ type ProjectBase = {
 /** 상단 가로형 카드 (AdOnChat). 왼쪽 패널에 제목(title)과 부제(catch)를 보여 준다 */
 export type FeaturedProject = ProjectBase & {
   catch: string
-  role: string
+  /** 맡은 역할. 상세 페이지 머리의 역할 칩으로 보여 준다 */
+  roles: string[]
   period: string
   title: string
   /** 맡은 영역별 요약. 카드 미리보기와 상세 페이지 머리가 함께 읽는다. 영역(label)을 굵게 보여 준다 */
@@ -38,7 +39,7 @@ export const FEATURED: FeaturedProject = {
   modalTitle: 'AdOnChat',
   org: 'NHN AD',
   catch: 'AI Agent 기반 검색광고 운영 솔루션',
-  role: 'AI, Backend, Frontend',
+  roles: ['AI', 'Backend', 'Frontend'],
   period: '2026.05 – 현재',
   title: 'AdOnChat',
   points: [

@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react'
 import { FEATURED, OTHER_PROJECTS, type OtherProject, type ProjectKey } from '../data/projects'
 import { PROJECT_PIXELS, SECTION_PIXELS } from '../data/pixels'
 import PixelArt from './PixelArt'
+import { RoleChips, TechChips } from './Chips'
 
 type OpenHandler = (key: ProjectKey) => void
 
@@ -40,8 +41,10 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
           <PixelArt pattern={PROJECT_PIXELS[p.key]} className="thumb-pixel" />
         </div>
         <p className="feat-catch">{p.catch}</p>
+        {/* 바닥 줄에 기간과 이동 표시를 함께 둔다. 오른쪽은 영역별 요약만 두어 두 열의 바닥을 맞출 필요가 없다 */}
         <div className="feat-foot">
           <p className="feat-period">{p.period}</p>
+          <MoreLabel />
         </div>
       </div>
       <div className="feat-body">
@@ -51,15 +54,10 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
             <li key={pt.label}>
               <strong className="feat-point-label">{pt.label}</strong>
               <span className="feat-point-text">{pt.text}</span>
-              <span className="feat-chips">
-                {pt.tech.map((t) => (
-                  <span key={t} className="feat-chip">{t}</span>
-                ))}
-              </span>
+              <TechChips tech={pt.tech} className="feat-chips" />
             </li>
           ))}
         </ul>
-        <MoreLabel />
       </div>
     </article>
   )
@@ -84,21 +82,10 @@ function OtherRow({ project: p, onOpen }: { project: OtherProject; onOpen: OpenH
               {p.title}
             </button>
           </h4>
-          <ul className="orow-roles" aria-label="역할">
-            {p.roles.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
+          <RoleChips roles={p.roles} />
         </div>
         <p className="orow-summary">{p.summary}</p>
-        <p className="orow-stack">
-          {/* 빗금을 앞 항목에 붙여, 줄이 바뀔 때 빗금으로 시작하는 줄이 생기지 않게 한다 */}
-          {p.stack.map((s, i) => (
-            <span key={s}>
-              <span className="nowrap">{i < p.stack.length - 1 ? `${s} /` : s}</span>{' '}
-            </span>
-          ))}
-        </p>
+        <TechChips tech={p.stack} className="orow-stack" />
       </div>
       <span className="orow-arrow" aria-hidden="true">→</span>
     </li>

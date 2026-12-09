@@ -1,4 +1,4 @@
-import { Tag } from 'antd'
+import { RoleChips, TechChips } from '../components/Chips'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import PixelArt from '../components/PixelArt'
 import { PROJECT_PIXELS } from '../data/pixels'
@@ -122,15 +122,16 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
             </div>
           </div>
           <p className="pp-catch">{p.catch}</p>
-          <p className="pp-meta">
-            {p.period} / {p.role}
-          </p>
+          <div className="pp-meta">
+            <RoleChips roles={p.roles} />
+            <span>{p.period}</span>
+          </div>
           <p className="pd-p pp-overview">{ADONCHAT_OVERVIEW}</p>
-          <ul className="feat-points pp-scope" aria-label="맡은 영역">
+          {/* 카드 미리보기와 같은 영역별 요약이지만, 여기서는 아래 목차와 겹쳐 보이지 않도록 구분선 없는 짧은 불릿으로 둔다 */}
+          <ul className="pp-scope" aria-label="맡은 영역">
             {p.points.map((pt) => (
               <li key={pt.label}>
-                <strong className="feat-point-label">{pt.label}</strong>
-                <span className="feat-point-text">{pt.text}</span>
+                <strong>{pt.label}</strong> {pt.text}
               </li>
             ))}
           </ul>
@@ -172,13 +173,7 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
                   {g.label}
                 </h2>
                 {g.intro && <div className="pp-group-intro">{g.intro}</div>}
-                <div className="pd-tech">
-                  {g.tech.map((t) => (
-                    <Tag key={t} variant="filled">
-                      {t}
-                    </Tag>
-                  ))}
-                </div>
+                <TechChips tech={g.tech} />
                 {g.parts.map((part) => (
                   <article key={part.id} className="pp-case" id={part.id} tabIndex={-1}>
                     <h3 className="pp-case-title">{part.title}</h3>

@@ -1,17 +1,15 @@
-import { Image, Tag } from 'antd'
+import { Image } from 'antd'
 import archFull from '../assets/intern-architecture.png'
 import archImg from '../assets/intern-architecture-1600.png'
 import FlowDiagram from '../components/FlowDiagram'
 import WorkParts from '../components/WorkParts'
+import ProjectMeta from './ProjectMeta'
 import TechBlock from './TechBlock'
 
 export default function AdAnalyticsDetail() {
   return (
     <>
-      <div className="pd-meta">
-        <Tag variant="filled">2026.02 – 2026.03 (2주)</Tag>
-        <Tag variant="filled">Frontend, Backend, DevOps</Tag>
-      </div>
+      <ProjectMeta projectKey="ad-analytics" facts={['2026.02 – 2026.03 (2주)']} />
       <p className="pd-catch">자연어 질문으로 광고 성과를 조회하는 AI 분석 서비스</p>
 
       <div className="pd-block">

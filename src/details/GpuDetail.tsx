@@ -1,19 +1,16 @@
 import { ExportOutlined } from '@ant-design/icons'
-import { Image, Tag, Typography } from 'antd'
+import { Image, Typography } from 'antd'
 import applyImg from '../assets/gpu-apply.png'
 import requestsImg from '../assets/gpu-requests.png'
 import usersImg from '../assets/gpu-users.png'
 import WorkParts from '../components/WorkParts'
+import ProjectMeta from './ProjectMeta'
 import TechBlock from './TechBlock'
 
 export default function GpuDetail() {
   return (
     <>
-      <div className="pd-meta">
-        <Tag variant="filled">2025.07 – 2026.02 (8개월)</Tag>
-        <Tag variant="filled">Backend, DevOps</Tag>
-        <Tag variant="filled">서버 15대 / GPU 81개+</Tag>
-      </div>
+      <ProjectMeta projectKey="gpu" facts={['2025.07 – 2026.02 (8개월)', '서버 15대 / GPU 81개+']} />
       <p className="pd-catch">GPU 서버 사용 신청부터 자원 생성과 회수까지 관리하는 웹 서비스</p>
 
       <div className="pd-block">

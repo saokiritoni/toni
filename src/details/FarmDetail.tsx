@@ -1,16 +1,13 @@
 import { ExportOutlined } from '@ant-design/icons'
-import { Tag, Typography } from 'antd'
+import { Typography } from 'antd'
 import WorkParts from '../components/WorkParts'
+import ProjectMeta from './ProjectMeta'
 import TechBlock from './TechBlock'
 
 export default function FarmDetail() {
   return (
     <>
-      <div className="pd-meta">
-        <Tag variant="filled">2025.01 – 2026.02 (1년)</Tag>
-        <Tag variant="filled">동아리</Tag>
-        <Tag variant="filled">Leader / DevOps</Tag>
-      </div>
+      <ProjectMeta projectKey="farm" facts={['2025.01 – 2026.02 (1년)', '동아리']} />
       <p className="pd-catch">동아리 공식 홈페이지와 회원 커뮤니티의 AWS 인프라 운영</p>
 
       <div className="pd-block">

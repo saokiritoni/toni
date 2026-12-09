@@ -1,4 +1,4 @@
-import { Tag } from 'antd'
+import { TechChips } from '../components/Chips'
 import { OTHER_PROJECTS, type ProjectKey } from '../data/projects'
 
 /**
@@ -11,11 +11,7 @@ export default function TechBlock({ projectKey }: { projectKey: ProjectKey }) {
   return (
     <div className="pd-block">
       <h4>Tech</h4>
-      <div className="pd-tech">
-        {stack.map((t) => (
-          <Tag key={t} variant="filled">{t}</Tag>
-        ))}
-      </div>
+      <TechChips tech={stack} />
     </div>
   )
 }

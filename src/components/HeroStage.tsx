@@ -1,5 +1,3 @@
-import { ReloadOutlined } from '@ant-design/icons'
-import { Button } from 'antd'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { APPLE, MOON } from '../data/pixels'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
@@ -136,7 +134,7 @@ export default function HeroStage() {
     return () => window.clearTimeout(t)
   }, [phase, reduced])
 
-  // 그림을 눌러도 다시 쌓는다. 키보드로는 아래 "다시 쌓기" 버튼을 쓴다
+  // 그림을 누르면 다시 쌓는다. 장식 그림이라(aria-hidden) 키보드 조작은 두지 않는다
   const canReplay = !reduced && phase === 'settled'
   const replay = () => setPhase('clearing')
 
@@ -237,20 +235,6 @@ export default function HeroStage() {
           </span>
         ))}
       </div>
-      {!reduced && (
-        <div className="hero-stage-bar">
-          <Button
-            className="stage-replay"
-            type="text"
-            size="small"
-            icon={<ReloadOutlined />}
-            disabled={!canReplay}
-            onClick={replay}
-          >
-            다시 쌓기
-          </Button>
-        </div>
-      )}
     </div>
   )
 }
