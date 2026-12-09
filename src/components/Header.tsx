@@ -17,10 +17,10 @@ function appLink(go?: () => void) {
 }
 
 /**
- * 고정 헤더. page(상세 페이지 제목)가 있으면 섹션 메뉴 대신 로고 옆에 "Projects / 제목" 경로를 둔다.
+ * 고정 헤더. page(상세 페이지 제목)가 있으면 섹션 메뉴를 숨기고 로고만 둔다. 목록으로 돌아가는 버튼은 상세 페이지 아래에 떠 있다.
  * 로고는 첫 화면 맨 위로, Projects 는 보던 프로젝트 목록으로 간다. 좁은 화면에서는 경로 대신 "← 프로젝트" 하나만 둔다.
  */
-export default function Header({ page, onHome, onList }: { page?: string; onHome?: () => void; onList?: () => void }) {
+export default function Header({ page, onHome }: { page?: string; onHome?: () => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -39,22 +39,6 @@ export default function Header({ page, onHome, onList }: { page?: string; onHome
             <a className="wordmark" href={page ? '/' : '#top'} aria-label="Soeun Lee 홈" onClick={page ? appLink(onHome) : undefined}>
               Soeun Lee
             </a>
-            {page && (
-              <nav className="crumb" aria-label="현재 위치">
-                <a className="crumb-full" href="/#projects" onClick={appLink(onList)}>
-                  Projects
-                </a>
-                <span className="crumb-full crumb-sep" aria-hidden="true">
-                  /
-                </span>
-                <span className="crumb-full crumb-here" aria-current="page">
-                  {page}
-                </span>
-                <a className="crumb-short" href="/#projects" onClick={appLink(onList)}>
-                  <span aria-hidden="true">←</span> 프로젝트
-                </a>
-              </nav>
-            )}
           </div>
           <div className="header-right">
             {/* antd Anchor 가 스크롤 위치에 맞춰 현재 섹션을 표시하고, 고정 헤더 높이만큼 비켜서 스크롤한다 */}

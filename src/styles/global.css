@@ -100,12 +100,6 @@ html.js-ready [data-reveal]{animation:none}                    /* JS 살아있�
 .header-row{display:flex;align-items:center;justify-content:space-between;height:64px}
 .header-left{display:flex;align-items:baseline;gap:20px;min-width:0}
 /* 상세 페이지 경로: 탐색 링크라서 배경 없이 글자만 둔다. 지금 있는 곳은 진한 글자, 돌아갈 곳은 옅은 링크다 */
-.crumb{display:flex;align-items:baseline;gap:8px;font-size:14px;white-space:nowrap}
-.crumb a{color:var(--text-dim);transition:color var(--m-fast) var(--ease)}
-.crumb a:hover{color:var(--text)}
-.crumb-sep{color:var(--border-med)}
-.crumb-here{color:var(--text);font-weight:600}
-.crumb .crumb-short{display:none}
 .wordmark{font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:-.03em;color:var(--text)}
 /* antd Anchor (가로형) → 헤더 내비게이션. 기본 회색 트랙과 ink bar 를 지우고 글자 색으로만 현재 섹션을 알린다 */
 .nav-anchor.ant-anchor-wrapper-horizontal::before{display:none}
@@ -318,7 +312,7 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .project-modal .ant-modal-container{padding:0;background:var(--bg);border:none;border-radius:var(--r-modal);box-shadow:var(--sh-elev);overflow:hidden}
 .project-modal .ant-modal-header{margin:0;padding:0;background:none;border:none}
 /* 머리 안쪽 여백(--pm-pad)을 닫기 버튼에도 써서, 버튼의 오른쪽 여백이 제목의 왼쪽 여백과 같게 한다 */
-.project-modal{--pm-pad:28px}
+.project-modal{--pm-pad:40px}
 .pm-head{position:relative;padding:var(--pm-pad) calc(var(--pm-pad) + 40px + 16px) 14px var(--pm-pad);box-shadow:0 1px 0 transparent;transition:box-shadow var(--m-fast) var(--ease)}
 /* 본문을 내리면 머리 아래 구분선이 나타난다 */
 .pm-head.is-scrolled{box-shadow:0 1px 0 var(--border)}
@@ -331,7 +325,7 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .project-modal .ant-modal-close .anticon{transition:transform .3s var(--ease-spring)}
 .project-modal .ant-modal-close:hover .anticon{transform:rotate(90deg)}
 .project-modal .ant-modal-close:active .anticon{transform:rotate(90deg) scale(.85)}
-.project-modal .modal-body{padding:0 var(--pm-pad) 32px;max-height:calc(88vh - 80px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.project-modal .modal-body{padding:0 var(--pm-pad) var(--pm-pad);max-height:calc(88vh - 80px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 
 /* detail content — 장식 최소화, 여백과 글자 위계로 구조화 */
 .pd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid var(--border)}
@@ -376,11 +370,11 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 /* 펼친 Part 를 본문 맨 위로 옮길 때 위에 조금 여유를 둔다 */
 .work-parts.ant-collapse>.ant-collapse-item{scroll-margin-top:16px;border:0;border-radius:var(--r-feat);background:var(--surface-300);overflow:hidden}
 .work-parts.ant-collapse>.ant-collapse-item:last-child{border-radius:var(--r-feat)}
-.work-parts.ant-collapse>.ant-collapse-item>.ant-collapse-header{align-items:center;padding:18px 22px;border-radius:var(--r-feat)}
+.work-parts.ant-collapse>.ant-collapse-item>.ant-collapse-header{align-items:center;padding:20px 24px;border-radius:var(--r-feat)}
 .work-parts .ant-collapse-panel{background:transparent;border-top:0}
 .work-parts.ant-collapse>.ant-collapse-item>.ant-collapse-header{transition:background-color var(--m-fast) var(--ease)}
 .work-parts.ant-collapse>.ant-collapse-item>.ant-collapse-header:hover{background:var(--surface-500)}
-.work-parts .ant-collapse-panel>.ant-collapse-body{padding:2px 22px 24px}
+.work-parts .ant-collapse-panel>.ant-collapse-body{padding:4px 24px 28px}
 .work-part-label{display:flex;flex-direction:column;gap:2px}
 .work-part-no{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--accent)}
 .work-part-title{font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
@@ -496,7 +490,7 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 
 /* ============================= ADONCHAT PAGE ============================= */
 /* 상세 페이지: 왼쪽에 사례 목차를 고정하고 본문은 한 열로 읽는다 */
-.pp{padding:112px 0 96px;min-height:100vh}
+.pp{padding:112px 0 136px;min-height:100vh} /* 아래 여백은 떠 있는 목록 버튼이 본문 끝을 가리지 않게 한다 */
 /* 머리: 색 띠 없이 개발한 곳, 제목, 부제, 기간과 역할, 소개를 글자 위계로만 나눈다 */
 .pp-intro{padding-bottom:40px;margin-bottom:48px;border-bottom:1px solid var(--border)}
 .pp-hero{margin:0 0 14px}
@@ -628,9 +622,14 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .pp-body .pd-metrics{margin-bottom:14px}
 .pp-body .pd-metric-notes{margin-bottom:8px}
 /* 상세 페이지 끝의 귀환 링크. 읽기를 마친 다음 행동만 조용히 둔다 */
-.pp-end{margin-top:80px;padding-top:28px;border-top:1px solid var(--border)}
-.pp-end a{font-size:15px;font-weight:600;color:var(--text);transition:color var(--m-fast) var(--ease)}
-.pp-end a:hover{color:var(--hover)}
+/* 목록으로 돌아가는 버튼. 화면 아래 가운데에 떠 있어 어디까지 읽었든 엄지로 한 번에 누른다. 떠 있는 층이라 그림자를 둔다 */
+.pp-back{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:50;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;
+  background:var(--text);color:var(--bg);font-size:15px;font-weight:600;white-space:nowrap;
+  box-shadow:0 8px 24px color-mix(in srgb,var(--text) 22%,transparent);transition:background-color var(--m-fast) var(--ease),transform .3s var(--ease-spring)}
+.pp-back:hover{background:color-mix(in srgb,var(--text) 86%,var(--bg))}
+.pp-back:active{transform:translateX(-50%) scale(.96)}
+.pp-back .anticon{font-size:12px}
 /* 카드에서 옮겨 온 초점은 읽는 위치만 알리므로 제목에 테두리를 그리지 않는다 */
 .pp-title:focus{outline:none}
 
@@ -657,8 +656,6 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
   .contact{padding:72px 0}
   .nav-anchor,.header-right .nav-ext{display:none}
   .nav-toggle{display:inline-flex}
-  .crumb .crumb-full{display:none}
-  .crumb .crumb-short{display:inline}
   .others-list{margin:0 -12px}
   .others .projects-label{margin-bottom:6px}
   .orow{column-gap:14px;padding:20px 12px}
@@ -688,7 +685,10 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
   .flow-loop span{position:static;transform:none;margin:0;white-space:normal}
   .flow-loop span::before{content:"↩ "}
   /* 좁은 화면에서는 제목이 여러 줄로 넘어가 세로 중심이 제목 길이마다 달라진다. 소속, 아이콘, 닫기 버튼의 윗선을 맞춘다 */
-  .project-modal{--pm-pad:22px}
+  /* 모바일 모달은 페이지와 같은 좌우 여백(24px)을 쓴다 */
+  .project-modal{--pm-pad:24px}
+  .work-parts.ant-collapse>.ant-collapse-item>.ant-collapse-header{padding:18px 20px}
+  .work-parts .ant-collapse-panel>.ant-collapse-body{padding:4px 20px 24px}
   .project-modal .ant-modal-close{top:calc(var(--pm-pad) - 6px)}
   .pp{padding-top:84px}
 }

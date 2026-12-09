@@ -160,7 +160,7 @@ export default function App() {
   return (
     <>
       <ScrollProgress />
-      <Header page={onPage ? FEATURED.title : undefined} onHome={goHome} onList={backToList} />
+      <Header page={onPage ? FEATURED.title : undefined} onHome={goHome} />
       {onPage ? Page ? <Page onBack={backToList} /> : <main className="pp" /> : <Home onOpen={openProject} />}
       <Footer />
       {modalLoaded && (
