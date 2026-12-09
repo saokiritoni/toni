@@ -13,11 +13,9 @@ export type FeaturedProject = ProjectBase & {
   catch: string
   role: string
   period: string
-  tech: string[]
   title: string
-  overview: string
   /** 맡은 영역별 요약. 카드 미리보기와 상세 페이지 머리가 함께 읽는다. 영역(label)을 굵게 보여 준다 */
-  points: { label: string; text: string }[]
+  points: { label: string; text: string; tech: string[] }[]
 }
 
 /** AdOnChat 아래 "그 밖의 프로젝트" 목록의 한 줄 */
@@ -42,13 +40,11 @@ export const FEATURED: FeaturedProject = {
   catch: 'AI Agent 기반 검색광고 운영 솔루션',
   role: 'AI, Backend, Frontend',
   period: '2026.05 – 현재',
-  tech: ['Strands Agents', 'Bedrock AgentCore Runtime', 'Python', 'Kotlin', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript'],
   title: 'AdOnChat',
-  overview: '채팅으로 질문하면 AI Agent가 광고 데이터를 조회하고 분석해 답하는 B2B 광고 운영 솔루션',
   points: [
-    { label: 'AI', text: 'Google Ads Text-to-GAQL과 응답 품질 개선' },
-    { label: 'Backend', text: '로그인 인증(DynamoDB), 감사 이력, 운영 알림' },
-    { label: 'Frontend', text: '채팅, 광고 계정 연동, 어드민 화면' },
+    { label: 'AI', text: 'Google Ads Text-to-GAQL과 응답 품질 개선', tech: ['Python', 'Strands Agents', 'Bedrock AgentCore Runtime'] },
+    { label: 'Backend', text: '로그인 인증(DynamoDB), 감사 이력, 운영 알림', tech: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'DynamoDB'] },
+    { label: 'Frontend', text: '채팅, 광고 계정 연동, 어드민 화면', tech: ['React', 'TypeScript'] },
   ],
 }
 

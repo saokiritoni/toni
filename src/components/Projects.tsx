@@ -40,25 +40,22 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
           <PixelArt pattern={PROJECT_PIXELS[p.key]} className="thumb-pixel" />
         </div>
         <p className="feat-catch">{p.catch}</p>
-        {/* 기간과 기술은 패널 아래쪽에 모아, 위쪽의 제목과 부제가 먼저 읽히게 한다 */}
         <div className="feat-foot">
           <p className="feat-period">{p.period}</p>
-          <p className="feat-tech">
-            {p.tech.map((t, i) => (
-              <span key={t}>
-                <span className="nowrap">{i < p.tech.length - 1 ? `${t} /` : t}</span>{' '}
-              </span>
-            ))}
-          </p>
         </div>
       </div>
       <div className="feat-body">
-        <p className="feat-overview">{p.overview}</p>
+        {/* 소개는 왼쪽 부제가 맡으므로, 오른쪽에는 영역마다 맡은 일과 그 영역의 기술만 둔다 */}
         <ul className="feat-points">
           {p.points.map((pt) => (
             <li key={pt.label}>
               <strong className="feat-point-label">{pt.label}</strong>
               <span className="feat-point-text">{pt.text}</span>
+              <span className="feat-chips">
+                {pt.tech.map((t) => (
+                  <span key={t} className="feat-chip">{t}</span>
+                ))}
+              </span>
             </li>
           ))}
         </ul>

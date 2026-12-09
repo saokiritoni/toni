@@ -345,8 +345,9 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
 .thumb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .thumb-pixel{margin-top:4px}
 /* 미리보기 항목: 번호 없이 주제와 설명을 두 줄로 두고, 항목 사이는 가는 선으로만 나눈다 */
-.feat-points{list-style:none;margin:20px 0 22px;padding:0;display:flex;flex-direction:column}
-.feat-points li{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid var(--border);word-break:keep-all}
+.feat-points{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column}
+.feat-points li{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid var(--border);word-break:keep-all}
+.feat-points li:first-child{border-top:0;padding-top:0}
 .feat-points li:last-child{border-bottom:1px solid var(--border)}
 .feat-point-label{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
 .feat-point-text{font-size:15px;line-height:1.6;color:var(--text-body);overflow-wrap:break-word;text-wrap:pretty}
@@ -362,9 +363,10 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
 .feat-panel .feat-title{font-family:var(--f-display);font-size:32px;font-weight:700;letter-spacing:-.04em;line-height:1.15;color:#fff}
 .feat-catch{font-family:var(--f-display);font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.45;color:rgba(255,255,255,.82);margin-top:-8px;word-break:keep-all}
 .feat-period{font-size:13px;font-weight:600;color:rgba(255,255,255,.82);line-height:1.5;margin:0}
-.feat-tech{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.7;color:rgba(255,255,255,.62)}
+/* 영역별 기술 칩. 회색 카드 면 위에서 흰 면으로 한 겹 올린다 */
+.feat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.feat-chip{font-family:var(--f-mono);font-size:11.5px;line-height:20px;padding:0 8px;border-radius:var(--r-compact);background:var(--surface-100);color:var(--text-dim);white-space:nowrap}
 .feat-body{padding:32px;display:flex;flex-direction:column}
-.feat-overview{color:var(--text);font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.6;margin:0;word-break:keep-all}
 
 /* ============================= EXPERIENCE ============================= */
 /* antd Timeline: 점은 accent 테두리의 네모 블록, 지금 하는 일은 잎 초록으로 채우고 바깥 고리가 퍼진다 */
@@ -518,7 +520,7 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
 .pd-p{font-size:15px;line-height:1.72;color:var(--text-body);margin-bottom:8px}
 /* 한국어 본문은 단어 중간에서 끊지 않는다. 띄어쓰기 없이 긴 코드나 주소만 칸 안에서 접는다.
    마지막 줄에 단어 하나만 남는 줄바꿈은 브라우저가 지원하면 피한다 */
-.pd-p,.pd-sublist li,.pd-steps p,.ba-col p,.pd-impl li,.pd-catch,.feat-overview,.feat-point-text{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+.pd-p,.pd-sublist li,.pd-steps p,.ba-col p,.pd-impl li,.pd-catch,.feat-point-text{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
 .pp-case-title,.pp-case-sub{text-wrap:balance}
 .pd-note{font-size:13px;line-height:1.6;color:var(--text-dim);margin-top:10px}
 /* 관련 블로그 글 링크 — 조용한 텍스트 링크, hover는 색 전환만 */
