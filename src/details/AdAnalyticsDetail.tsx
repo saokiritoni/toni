@@ -1,14 +1,16 @@
-import { Tag } from 'antd'
+import { Image, Tag } from 'antd'
+import archFull from '../assets/intern-architecture.png'
+import archImg from '../assets/intern-architecture-1600.png'
 import FlowDiagram from '../components/FlowDiagram'
 import WorkParts from '../components/WorkParts'
+import TechBlock from './TechBlock'
 
 export default function AdAnalyticsDetail() {
   return (
     <>
       <div className="pd-meta">
         <Tag variant="filled">2026.02 – 2026.03 (2주)</Tag>
-        <Tag variant="filled">NHN AD</Tag>
-        <Tag variant="filled">Frontend, Backend, Infra</Tag>
+        <Tag variant="filled">Frontend, Backend, DevOps</Tag>
       </div>
       <p className="pd-catch">자연어 질문으로 광고 성과를 조회하는 AI 분석 서비스</p>
 
@@ -19,6 +21,19 @@ export default function AdAnalyticsDetail() {
 
       <div className="pd-block">
         <h4>아키텍처 (AWS)</h4>
+        {/* 전체 구성도로 큰 그림을 먼저 보이고, 그 아래 흐름 그림으로 핵심 흐름 두 가지를 읽게 한다.
+            구성도는 글자가 작아 화면에는 줄인 그림을 두고, 누르면 원본을 확대해 볼 수 있게 한다 */}
+        <h5 className="pd-subhead">전체 구성</h5>
+        <figure className="pd-figure">
+          <Image
+            src={archImg}
+            alt="AWS 아키텍처 전체 구성도. API Gateway와 Cognito 인증, VPC 안 EC2의 Spring Boot 서버, Bedrock과 Athena 조회, 매일 실행되는 수집 배치, 주간 리포트 생성 흐름"
+            width="100%"
+            preview={{ src: archFull, cover: <span className="pd-figure-cover">크게 보기</span> }}
+          />
+          <figcaption>그림을 클릭해 크게 확인하세요.</figcaption>
+        </figure>
+        <h5 className="pd-subhead">주요 흐름</h5>
         <FlowDiagram
           label="광고 데이터 수집과 자연어 조회 흐름"
           lanes={[
@@ -50,6 +65,7 @@ export default function AdAnalyticsDetail() {
       <div className="pd-block">
         <h4>진행한 일</h4>
         <WorkParts
+          allOpen
           parts={[
             {
               title: '조회 반복 제한과 캐싱',
@@ -69,6 +85,8 @@ export default function AdAnalyticsDetail() {
           ]}
         />
       </div>
+
+      <TechBlock projectKey="ad-analytics" />
     </>
   )
 }

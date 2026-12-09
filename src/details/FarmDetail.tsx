@@ -1,6 +1,7 @@
 import { ExportOutlined } from '@ant-design/icons'
 import { Tag, Typography } from 'antd'
 import WorkParts from '../components/WorkParts'
+import TechBlock from './TechBlock'
 
 export default function FarmDetail() {
   return (
@@ -8,19 +9,16 @@ export default function FarmDetail() {
       <div className="pd-meta">
         <Tag variant="filled">2025.01 – 2026.02 (1년)</Tag>
         <Tag variant="filled">동아리</Tag>
-        <Tag variant="filled">Leader / Backend, Infra</Tag>
+        <Tag variant="filled">Leader / DevOps</Tag>
       </div>
-      <p className="pd-catch">동아리 공식 홈페이지와 회원 커뮤니티</p>
+      <p className="pd-catch">동아리 공식 홈페이지와 회원 커뮤니티의 AWS 인프라 운영</p>
 
       <div className="pd-block">
         <h4>개요</h4>
-        <p className="pd-p">디자이너, 프론트엔드, 백엔드, 게임 개발자 약 20명의 팀을 이끌며, 동국대 소프트웨어 동아리 Farm System의 홈페이지를 개발하고 운영했습니다. 신입 부원 지원서 접수와 회원 커뮤니티(파밍로그)를 제공했고, 170명 이상의 회원이 사용했습니다.</p>
+        <p className="pd-p">디자이너, 프론트엔드, 백엔드, 게임 개발자 약 20명의 팀을 이끌고 인프라를 맡아, 동국대 소프트웨어 동아리 Farm System의 홈페이지를 운영했습니다. 신입 부원 지원서 접수와 회원 커뮤니티(파밍로그)를 제공했고, 170명 이상의 회원이 사용했습니다.</p>
       </div>
 
-      <div className="pd-block">
-        <h4>Tech</h4>
-        <div className="pd-tech"><Tag variant="filled">Spring Boot</Tag><Tag variant="filled">MySQL</Tag><Tag variant="filled">Redis</Tag><Tag variant="filled">Docker</Tag><Tag variant="filled">AWS (EC2 / RDS / ALB / WAF)</Tag></div>
-      </div>
+      <TechBlock projectKey="farm" />
 
       <div className="pd-block">
         <h4>진행한 일</h4>

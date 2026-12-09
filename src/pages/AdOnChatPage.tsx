@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import PixelArt from '../components/PixelArt'
 import { PROJECT_PIXELS } from '../data/pixels'
 import { FEATURED } from '../data/projects'
-import { ADONCHAT_GROUPS, ADONCHAT_OVERVIEW, ADONCHAT_SCOPE } from '../details/adonchatCases'
+import { ADONCHAT_GROUPS, ADONCHAT_OVERVIEW } from '../details/adonchatCases'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
 
 /** 목차 항목. 묶음마다 사례 제목을 올린다 */
@@ -126,7 +126,14 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
             {p.period} / {p.role}
           </p>
           <p className="pd-p pp-overview">{ADONCHAT_OVERVIEW}</p>
-          <p className="pd-p pp-overview">{ADONCHAT_SCOPE}</p>
+          <ul className="feat-points pp-scope" aria-label="맡은 영역">
+            {p.points.map((pt) => (
+              <li key={pt.label}>
+                <strong className="feat-point-label">{pt.label}</strong>
+                <span className="feat-point-text">{pt.text}</span>
+              </li>
+            ))}
+          </ul>
         </header>
 
         <div className="pp-layout">

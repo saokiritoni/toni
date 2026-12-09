@@ -1,14 +1,17 @@
 import { ExportOutlined } from '@ant-design/icons'
-import { Tag, Typography } from 'antd'
+import { Image, Tag, Typography } from 'antd'
+import applyImg from '../assets/gpu-apply.png'
+import requestsImg from '../assets/gpu-requests.png'
+import usersImg from '../assets/gpu-users.png'
 import WorkParts from '../components/WorkParts'
+import TechBlock from './TechBlock'
 
 export default function GpuDetail() {
   return (
     <>
       <div className="pd-meta">
         <Tag variant="filled">2025.07 – 2026.02 (8개월)</Tag>
-        <Tag variant="filled">동국대 서버실</Tag>
-        <Tag variant="filled">Backend</Tag>
+        <Tag variant="filled">Backend, DevOps</Tag>
         <Tag variant="filled">서버 15대 / GPU 81개+</Tag>
       </div>
       <p className="pd-catch">GPU 서버 사용 신청부터 자원 생성과 회수까지 관리하는 웹 서비스</p>
@@ -27,8 +30,24 @@ export default function GpuDetail() {
       </div>
 
       <div className="pd-block">
-        <h4>Tech</h4>
-        <div className="pd-tech"><Tag variant="filled">Spring Boot</Tag><Tag variant="filled">MySQL</Tag><Tag variant="filled">Redis</Tag><Tag variant="filled">Helm</Tag><Tag variant="filled">GitHub Actions</Tag><Tag variant="filled">Docker</Tag></div>
+        <h4>화면</h4>
+        {/* 신청서를 크게, 관리 화면 두 장을 오른쪽에 쌓아 둔다. 누르면 세 장을 넘겨 가며 크게 본다 */}
+        <Image.PreviewGroup>
+          <div className="pd-shots">
+            <figure className="pd-shot is-main">
+              <Image src={applyImg} alt="서버 신청서 화면. 우분투 계정명, 사용 만료일, GPU 기종을 선택해 서버를 신청한다" width="100%" preview={{ cover: <span className="pd-figure-cover">크게 보기</span> }} />
+              <figcaption>서버 신청서</figcaption>
+            </figure>
+            <figure className="pd-shot">
+              <Image src={requestsImg} alt="신청 현황 조회 화면. 신청마다 GPU 그룹, 이미지, 상태를 보여 준다" width="100%" preview={{ cover: <span className="pd-figure-cover">크게 보기</span> }} />
+              <figcaption>신청 현황 조회</figcaption>
+            </figure>
+            <figure className="pd-shot">
+              <Image src={usersImg} alt="관리자의 사용자 관리 화면. 사용자 목록과 역할, 상태를 관리한다" width="100%" preview={{ cover: <span className="pd-figure-cover">크게 보기</span> }} />
+              <figcaption>사용자 관리 (관리자)</figcaption>
+            </figure>
+          </div>
+        </Image.PreviewGroup>
       </div>
 
       <div className="pd-block">
@@ -62,9 +81,9 @@ export default function GpuDetail() {
         />
       </div>
 
+      <TechBlock projectKey="gpu" />
+
       <div className="pd-block">
-        <h4>돌아보며</h4>
-        <p className="pd-p">처음에는 명령어와 입력값을 여러 번 확인하는 것이 실수를 막는 최선이라고 생각했습니다. 같은 작업을 반복하면서 확인을 더 꼼꼼히 하기보다 사람이 확인해야 하는 지점 자체를 줄여야 한다고 생각이 바뀌었고, 그래서 Script를 거쳐 Web UI까지 만들었습니다.</p>
         <Typography.Link className="pd-link" href="https://kiritoni.tistory.com/50" target="_blank" rel="noopener">관련 글: 1년간 GPU 서버 관리자로 일하며 배운 것 <ExportOutlined /></Typography.Link>
       </div>
     </>

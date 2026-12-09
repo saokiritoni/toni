@@ -1,6 +1,5 @@
-import { Flex, Tag } from 'antd'
 import type { MouseEvent } from 'react'
-import { FEATURED, GRID_PROJECTS, type GridProject, type ProjectKey } from '../data/projects'
+import { FEATURED, OTHER_PROJECTS, type OtherProject, type ProjectKey } from '../data/projects'
 import { PROJECT_PIXELS, SECTION_PIXELS } from '../data/pixels'
 import PixelArt from './PixelArt'
 
@@ -12,18 +11,6 @@ function MoreLabel() {
     <span className="card-more" aria-hidden="true">
       자세히 보기 <span className="card-more-arrow">→</span>
     </span>
-  )
-}
-
-function TechTags({ items, className }: { items: string[]; className?: string }) {
-  return (
-    <Flex wrap gap={6} className={className}>
-      {items.map((t) => (
-        <Tag key={t} variant="filled" className="tech-tag">
-          {t}
-        </Tag>
-      ))}
-    </Flex>
   )
 }
 
@@ -53,16 +40,28 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
           <PixelArt pattern={PROJECT_PIXELS[p.key]} className="thumb-pixel" />
         </div>
         <p className="feat-catch">{p.catch}</p>
-        <p className="feat-period">{p.period}</p>
-        <TechTags items={p.tech} className="feat-tech" />
+        {/* 기간과 기술은 패널 아래쪽에 모아, 위쪽의 제목과 부제가 먼저 읽히게 한다 */}
+        <div className="feat-foot">
+          <p className="feat-period">{p.period}</p>
+          <p className="feat-tech">
+            {p.tech.map((t, i) => (
+              <span key={t}>
+                <span className="nowrap">{i < p.tech.length - 1 ? `${t} /` : t}</span>{' '}
+              </span>
+            ))}
+          </p>
+        </div>
       </div>
       <div className="feat-body">
         <p className="feat-overview">{p.overview}</p>
-        <ol className="feat-points">
-          {p.points.map((pt, i) => (
-            <li key={i}>{pt}</li>
+        <ul className="feat-points">
+          {p.points.map((pt) => (
+            <li key={pt.label}>
+              <strong className="feat-point-label">{pt.label}</strong>
+              <span className="feat-point-text">{pt.text}</span>
+            </li>
           ))}
-        </ol>
+        </ul>
         <MoreLabel />
       </div>
     </article>
@@ -70,33 +69,42 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
 }
 
 /**
- * 상세 모달을 여는 카드. 제목을 <button> 으로 두고, 버튼의 ::after 가 카드 전체를 덮는다.
- * 프로젝트 색은 위쪽 가는 띠와 픽셀 아이콘에만 쓰고, 면은 중립 회색으로 둔다.
+ * 그 밖의 프로젝트 목록의 한 줄. 제목을 <button> 으로 두고, 버튼의 ::after 가 줄 전체를 덮어 상세 모달을 연다.
+ * 상자와 구분선 없이 간격으로 나누고, 누를 수 있다는 표시는 hover 때의 옅은 면과 오른쪽 화살표로 준다.
+ * 프로젝트 색(--tone)은 아이콘 타일에만 쓴다.
  */
-function ProjectCard({ project: p, onOpen }: { project: GridProject; onOpen: OpenHandler }) {
+function OtherRow({ project: p, onOpen }: { project: OtherProject; onOpen: OpenHandler }) {
   return (
-    <article className={`pcard pcard-grid tone-${p.thumb.tone}`} data-reveal>
-      <div className="pcard-top">
-        <div className="thumb-head">
-          <div>
-            <span className="project-org">{p.org}</span>
-            <h3 className="thumb-title">
-              <button type="button" className="pcard-link" aria-haspopup="dialog" onClick={() => onOpen(p.key)}>
-                {p.title}
-              </button>
-            </h3>
-          </div>
-          <PixelArt pattern={PROJECT_PIXELS[p.key]} className="thumb-pixel" />
+    <li className={`orow tone-${p.thumb.tone}`}>
+      <span className="orow-icon" aria-hidden="true">
+        <PixelArt pattern={PROJECT_PIXELS[p.key]} cell={4} />
+      </span>
+      <div className="orow-main">
+        <span className="project-org">{p.org}</span>
+        <div className="orow-titleline">
+          <h4 className="orow-title">
+            <button type="button" className="pcard-link" aria-haspopup="dialog" onClick={() => onOpen(p.key)}>
+              {p.title}
+            </button>
+          </h4>
+          <ul className="orow-roles" aria-label="역할">
+            {p.roles.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
         </div>
-        <TechTags items={p.stack} className="thumb-tech" />
+        <p className="orow-summary">{p.summary}</p>
+        <p className="orow-stack">
+          {/* 빗금을 앞 항목에 붙여, 줄이 바뀔 때 빗금으로 시작하는 줄이 생기지 않게 한다 */}
+          {p.stack.map((s, i) => (
+            <span key={s}>
+              <span className="nowrap">{i < p.stack.length - 1 ? `${s} /` : s}</span>{' '}
+            </span>
+          ))}
+        </p>
       </div>
-      <ul className="card-points">
-        {p.points.map((pt) => (
-          <li key={pt}>{pt}</li>
-        ))}
-      </ul>
-      <MoreLabel />
-    </article>
+      <span className="orow-arrow" aria-hidden="true">→</span>
+    </li>
   )
 }
 
@@ -110,11 +118,17 @@ export default function Projects({ onOpen }: { onOpen: OpenHandler }) {
             Projects
           </h2>
         </div>
+        <p className="projects-label" data-reveal>대표 프로젝트</p>
         <FeaturedCard onOpen={onOpen} />
-        <div className="projects-grid">
-          {GRID_PROJECTS.map((p) => (
-            <ProjectCard key={p.key} project={p} onOpen={onOpen} />
-          ))}
+        <div className="others" data-reveal>
+          <h3 className="projects-label">
+            그 밖의 프로젝트 <span className="projects-count">{OTHER_PROJECTS.length}</span>
+          </h3>
+          <ul className="others-list">
+            {OTHER_PROJECTS.map((p) => (
+              <OtherRow key={p.key} project={p} onOpen={onOpen} />
+            ))}
+          </ul>
         </div>
       </div>
     </section>

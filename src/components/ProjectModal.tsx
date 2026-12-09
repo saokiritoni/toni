@@ -1,7 +1,7 @@
 import { Modal } from 'antd'
 import { useEffect, useState } from 'react'
 import { PROJECT_PIXELS } from '../data/pixels'
-import { ALL_PROJECTS, GRID_PROJECTS, type ProjectKey } from '../data/projects'
+import { ALL_PROJECTS, OTHER_PROJECTS, type ProjectKey } from '../data/projects'
 import { DETAILS } from '../details'
 import PixelArt from './PixelArt'
 
@@ -12,7 +12,7 @@ type Props = {
 
 /** 모달 머리의 색 띠는 누른 카드의 색 영역과 같은 배경을 쓴다. AdOnChat 은 가로형 카드의 왼쪽 패널 색이다 */
 function toneOf(key: ProjectKey) {
-  return GRID_PROJECTS.find((p) => p.key === key)?.thumb.tone ?? 'feat'
+  return OTHER_PROJECTS.find((p) => p.key === key)?.thumb.tone ?? 'feat'
 }
 
 /** 모달 머리. 열린 뒤 한 프레임 늦게 is-revealed 를 붙여 픽셀 아이콘이 흩어진 상태에서 모이게 한다 */

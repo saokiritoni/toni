@@ -14,7 +14,8 @@ import { prefersReducedMotion } from './hooks/useReducedMotion'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 
 // 상세 모달(antd Modal 과 프로젝트 상세 3건)은 첫 화면에 필요 없어서, 처음 열 때 따로 불러온다
-const ProjectModal = lazy(() => import('./components/ProjectModal'))
+const loadModal = () => import('./components/ProjectModal')
+const ProjectModal = lazy(loadModal)
 // AdOnChat 은 사례가 많아 모달 대신 별도 페이지로 연다. vercel.json 이 이 주소를 index.html 로 돌려준다.
 // 화면 전환이 페이지를 그린 뒤의 모습을 찍을 수 있도록, React.lazy 대신 청크를 먼저 받아 둔 뒤 그린다
 const ADONCHAT_PATH = '/projects/adonchat'
@@ -72,6 +73,13 @@ export default function App() {
   const focusCard = useRef(false)
   const onPage = path === ADONCHAT_PATH
   const wasOnPage = useRef(onPage)
+
+  // 모달 청크는 첫 화면 번들에서 떼어 두되, 화면이 한가할 때 받아서 닫힌 모달을 미리 붙여 둔다.
+  // 클릭한 뒤에 처음 붙이면 React.lazy 가 한 번 멈추고, React 가 Suspense 표시를 약 300ms 미뤄 모달이 늦게 뜬다
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
+    idle(() => void loadModal().then(() => setModalLoaded(true)))
+  }, [])
 
   // 주소로 바로 들어오면 페이지 청크를 받아 그린다
   useEffect(() => {

@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 export type ProjectKey = 'nhnad' | 'ad-analytics' | 'gpu' | 'farm'
 
 type ProjectBase = {
@@ -18,16 +16,23 @@ export type FeaturedProject = ProjectBase & {
   tech: string[]
   title: string
   overview: string
-  points: ReactNode[]
+  /** 맡은 영역별 요약. 카드 미리보기와 상세 페이지 머리가 함께 읽는다. 영역(label)을 굵게 보여 준다 */
+  points: { label: string; text: string }[]
 }
 
-/** 3열 그리드 카드 */
-export type GridProject = ProjectBase & {
-  /** 카드 윗부분의 색 영역 배경. 이 영역에 개발한 곳·제목·기술 스택(stack)을 보여 준다 */
+/** AdOnChat 아래 "그 밖의 프로젝트" 목록의 한 줄 */
+export type OtherProject = ProjectBase & {
+  /** 프로젝트 색. 목록에서는 픽셀 아이콘에, 상세 모달에서는 머리 배경에 쓴다 */
   thumb: { tone: 'g1' | 'g2' | 'g3' }
   title: string
-  points: string[]
+  /** 이 프로젝트를 눌러 볼 이유 한 줄. 제목과 기술 이름을 되풀이하지 않는다 */
+  summary: string
+  /** 맡은 역할. 상세 모달 머리의 역할 태그와 같게 둔다 */
+  roles: string[]
+  /** 목록 줄에 보이는 대표 기술. 상세 모달의 Tech 블록(src/details/TechBlock.tsx)은 이 목록 뒤에 moreStack 을 이어 보여 준다 */
   stack: string[]
+  /** 상세 모달에만 더 보이는 기술 */
+  moreStack?: string[]
 }
 
 export const FEATURED: FeaturedProject = {
@@ -35,44 +40,30 @@ export const FEATURED: FeaturedProject = {
   modalTitle: 'AdOnChat',
   org: 'NHN AD',
   catch: 'AI Agent 기반 검색광고 운영 솔루션',
-  role: 'Frontend, Backend, AI',
+  role: 'AI, Backend, Frontend',
   period: '2026.05 – 현재',
-  tech: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'TypeScript', 'React', 'Python'],
+  tech: ['Strands Agents', 'Bedrock AgentCore Runtime', 'Python', 'Kotlin', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript'],
   title: 'AdOnChat',
-  overview: '광고 계정을 연동해 대량 광고 작업을 처리하고, 자연어로 광고 데이터를 조회하고 분석하는 B2B 광고 운영 솔루션',
+  overview: '채팅으로 질문하면 AI Agent가 광고 데이터를 조회하고 분석해 답하는 B2B 광고 운영 솔루션',
   points: [
-    '앱이 멈춰도 알 수 있도록 앱 바깥에 감시 신호 추가',
-    '모델은 조회 명세만 쓰고, 검증과 쿼리 생성은 코드가 맡는 동적 조회',
-    '서버가 아니라 브라우저 렌더링에서 찾은 채팅 지연 원인',
+    { label: 'AI', text: 'Google Ads Text-to-GAQL과 응답 품질 개선' },
+    { label: 'Backend', text: '로그인 인증(DynamoDB), 감사 이력, 운영 알림' },
+    { label: 'Frontend', text: '채팅, 광고 계정 연동, 어드민 화면' },
   ],
 }
 
-export const GRID_PROJECTS: GridProject[] = [
-  {
-    key: 'ad-analytics',
-    modalTitle: 'AI 기반 광고 분석 서비스 / NHN AD 인턴 과제',
-    org: 'NHN AD',
-    thumb: { tone: 'g1' },
-    title: '[인턴 과제] 자연어 광고 분석 서비스',
-    points: [
-      '데이터 수집부터 분석과 리포트까지 2주 만에 MVP로 완성',
-      '쓰임새와 보관 기간에 따라 데이터 보관 정책을 나눠 구성',
-      '질문을 SQL로 바꿔 광고 데이터를 조회하는 흐름 구현',
-    ],
-    stack: ['EventBridge', 'Lambda', 'Athena', 'Bedrock', 'Redis'],
-  },
+/** AdOnChat 이 보여 주지 못하는 면을 하나씩 맡는다. 도메인이 AdOnChat 과 겹치는 인턴 과제를 맨 뒤에 둔다 */
+export const OTHER_PROJECTS: OtherProject[] = [
   {
     key: 'gpu',
     modalTitle: 'GPU 서버 관리 자동화 시스템',
     org: '동국대학교 GPU 서버실',
     thumb: { tone: 'g2' },
     title: '서버 관리 자동화 시스템',
-    points: [
-      'Google Sheet와 SSH로 처리하던 GPU 서버 관리 업무를 Web UI로 자동화',
-      '신청 정보로 Linux 계정과 GPU 자원을 만들고, 기한이 지나면 회수',
-      '신청 1건을 처리해 안내하기까지 약 30분에서 5분 이내로 단축',
-    ],
-    stack: ['Spring Boot', 'Kubernetes', 'Redis', 'MySQL'],
+    summary: 'Google Sheet와 SSH로 처리하던 GPU 서버 신청을 계정 생성부터 기한 만료 회수까지 자동화해, 1건 처리 시간을 약 30분에서 5분 이내로 단축',
+    roles: ['Backend', 'DevOps'],
+    stack: ['Spring Boot', 'Java', 'MySQL', 'Helm', 'GitHub Actions', 'Docker'],
+    moreStack: ['Redis', 'Kubernetes'],
   },
   {
     key: 'farm',
@@ -80,13 +71,21 @@ export const GRID_PROJECTS: GridProject[] = [
     org: '동국대학교 Farm System',
     thumb: { tone: 'g3' },
     title: 'Farm System 동아리 홈페이지',
-    points: [
-      '디자이너와 개발자 약 20명의 팀을 이끌며 동아리 홈페이지 개발과 운영',
-      '지원서 접수와 회원 커뮤니티를 170명 이상의 회원이 사용',
-      '운영 중 비정상 트래픽 차단과 암호화된 RDS의 계정 간 이전 처리',
-    ],
-    stack: ['Spring Boot', 'AWS WAF', 'RDS', 'Docker'],
+    summary: '약 20명의 팀을 이끌고 인프라를 맡아, 170명 이상의 회원이 쓰는 서비스의 비정상 트래픽 차단과 암호화된 RDS 계정 이전을 처리',
+    roles: ['Leader', 'DevOps'],
+    stack: ['AWS EC2', 'ALB', 'WAF', 'RDS', 'KMS', 'Docker'],
+  },
+  {
+    key: 'ad-analytics',
+    modalTitle: 'AI 기반 광고 분석 서비스 / NHN AD 인턴 과제',
+    org: 'NHN AD',
+    thumb: { tone: 'g1' },
+    title: '[인턴 과제] 자연어 광고 분석 서비스',
+    summary: '데이터 수집부터 자연어 분석과 리포트까지 2주 만에 MVP로 완성',
+    roles: ['Frontend', 'Backend', 'DevOps'],
+    stack: ['AWS Bedrock', 'Athena', 'Glue', 'S3', 'Lambda', 'EventBridge'],
+    moreStack: ['Spring Boot', 'Redis'],
   },
 ]
 
-export const ALL_PROJECTS: ProjectBase[] = [FEATURED, ...GRID_PROJECTS]
+export const ALL_PROJECTS: ProjectBase[] = [FEATURED, ...OTHER_PROJECTS]
