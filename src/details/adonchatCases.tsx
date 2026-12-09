@@ -88,7 +88,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
           <>
             <p className="pd-p">AI Agent가 사용자의 질문에 답하려면 질문에 맞는 Google Ads 데이터를 조회할 수 있어야 합니다. 처음에는 개발자가 미리 만들어 둔 조회만 쓸 수 있어서, 준비된 조회에 맞지 않는 질문이 오면 조회 기능을 새로 추가해야 했습니다. 당시 쓸 수 있는 조회는 20종이었고, 질문의 조건이나 항목이 조금만 달라져도 새 조회가 필요했습니다. 그래서 고정 조회를 Text-to-GAQL 방식으로 전환했습니다. 이는 자연어 질문을 받을 때마다 그에 맞는 Google Ads 쿼리(GAQL)를 만드는 방식입니다.</p>
 
-            <h4 className="pp-case-sub">LLM이 만든 쿼리는 믿을 수 있을까</h4>
+            <h4 className="pp-case-sub">LLM이 만든 쿼리는 믿을 수 있을까?</h4>
             <p className="pd-p">LLM이 GAQL을 직접 작성하면 어떤 리소스를 어떤 조건으로 조회할지 코드로 통제할 수 없습니다. GAQL은 SQL과 달리 바인드 파라미터가 없어 값을 쿼리 문자열에 그대로 이어 붙입니다. 이 구조에서는 따옴표가 든 정상적인 캠페인 이름도 쿼리 문법을 깨뜨려 오류를 내고, 의도적으로 조작한 입력은 조건 자체를 바꿔 질문과 다른 범위를 조회하게 만듭니다. 흔히 생기는 오류이면서, 입력으로 쿼리 조건을 바꿀 수 있는 인젝션 문제이기도 합니다. LLM이 질문에서 캠페인 이름을 뽑아 조건 자리(<code>WHERE campaign.name = '…'</code>, 여러 개면 <code>IN ('…', '…')</code>)에 넣는 경우로 보면 아래와 같습니다.</p>
             <ol className="pp-num pp-examples">
               <li>
@@ -154,7 +154,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
               }
             />
 
-            <h4 className="pp-case-sub">승인한 요청이 그대로 실행될까: 실행 경로에서 LLM 빼기</h4>
+            <h4 className="pp-case-sub">승인한 요청이 그대로 실행될까? 실행 경로에서 LLM 빼기</h4>
             <p className="pd-p">AI Agent는 조회와 분석 요청을 승인 카드로 보여 주고, 사용자가 확인하고 승인한 요청만 실행합니다.</p>
             <Trouble
               problem={<p className="pd-p">사용자가 승인한 요청을 그대로 실행하는 것은 당연해 보이지만, LLM은 한 턴 안에서 자신이 수행할 작업을 스스로 바꾸는 일이 종종 있습니다. 승인 카드에서 사용자가 확인한 요청은 LLM이 앞서 만든 출력인데, 승인한 뒤 LLM이 실행 인자를 다시 만들면 실제로 실행되는 요청은 LLM의 새 출력이 됩니다. 예를 들어 사용자가 iphone 캠페인의 키워드 조회만 남기고 승인해도, 다시 만든 인자에서 캠페인 조건이 빠지거나 체크를 해제한 요청이 되살아날 수 있습니다. 사용자는 승인 카드를 확인하고 승인했지만, 실행되는 것은 확인한 적 없는 요청인 셈입니다.</p>}
@@ -202,7 +202,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
               fix={<p className="pd-p">작업이 정상적으로 끝날 때마다 CloudWatch 커스텀 메트릭으로 하트비트를 보내게 해, 신호가 끊긴 것 자체를 멈췄다는 증거로 삼았습니다. 대량 광고 작업(여러 광고 변경을 한 번에 처리하는 별도 서비스)은 작업 폴링 한 사이클을 끝까지 마쳤을 때, 백엔드 서버는 모아 둔 에러 알림을 끝까지 보냈을 때 하트비트를 보냅니다.</p>}
             />
 
-            <h4 className="pp-case-sub">서버가 죽었는데 왜 알람이 울리지 않을까</h4>
+            <h4 className="pp-case-sub">서버가 죽었는데 왜 알람이 울리지 않을까?</h4>
             <Trouble
               problem={<p className="pd-p">백엔드 서버가 메모리 부족으로 종료돼도 알람이 하나도 울리지 않았습니다. 같은 원인으로 계속 죽었다 살아나도 알아챌 방법이 없었습니다.</p>}
               cause={<p className="pd-p">ECS가 종료된 태스크를 바로 새 태스크로 바꿔 서비스는 겉으로 정상처럼 보였고, 종료 사실을 따로 알리는 장치가 없었습니다.</p>}
@@ -222,7 +222,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
               }
             />
 
-            <h4 className="pp-case-sub">서버가 죽기 전에 알 수는 없을까: Full GC 감지</h4>
+            <h4 className="pp-case-sub">서버가 죽기 전에 알 수는 없을까? Full GC 감지</h4>
             <Trouble
               problem={<p className="pd-p">종료 알림은 앱이 이미 죽은 뒤에야 옵니다. 종료까지 가지 않은 메모리 압박은 보이지 않았습니다.</p>}
               cause={<p className="pd-p">Full GC가 일어나는지 볼 수단이 없었습니다.</p>}
@@ -244,7 +244,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
           <>
             <p className="pd-p">로그인 세션과 로그인 실패 카운터는 시간이 지나면 만료되는 데이터라 DynamoDB에 저장했습니다. DynamoDB에는 행 락(lock)이 없어서 같은 세션을 동시에 바꾸는 요청과 만료된 데이터를 다루는 방식을 직접 정해야 했습니다.</p>
 
-            <h4 className="pp-case-sub">동시 갱신을 탈취로 봐야 할까: 조건부 쓰기로 한 요청만 갱신</h4>
+            <h4 className="pp-case-sub">동시 갱신을 탈취로 오인하는 문제</h4>
             <Trouble
               problem={<p className="pd-p">refresh 토큰은 쓸 때마다 새 토큰으로 바뀌고, 백엔드는 이미 바뀐 토큰이 다시 오면 탈취로 보고 세션을 폐기합니다. 그런데 같은 토큰으로 갱신 요청 두 개가 동시에 들어오면 정상 사용자의 세션이 폐기될 수 있었습니다. 사용자 입장에서는 아무 잘못 없이 갑자기 로그아웃되는 셈입니다.</p>}
               cause={<p className="pd-p">저장된 토큰을 확인하는 동작과 바꾸는 동작이 따로 실행됐습니다. 두 요청이 모두 확인을 통과한 뒤 각자 새 토큰을 발급했습니다.</p>}
@@ -277,7 +277,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
               ]}
             />
 
-            <h4 className="pp-case-sub">TTL을 100% 믿을 수 있을까</h4>
+            <h4 className="pp-case-sub">TTL을 100% 믿을 수 있을까?</h4>
             <p className="pd-p">무차별 대입 공격을 늦추기 위해 같은 IP에서 60초 안에 로그인이 5번 실패하면 그 IP를 10분 동안 막습니다. 카운터 값을 읽어 차단 여부를 판정한 뒤 DynamoDB의 원자적 증가(<code>ADD</code>)로 실패 횟수를 늘리게 했습니다.</p>
             <Trouble
               problem={<p className="pd-p">차단 기록은 TTL로 지웁니다. 그런데 기록이 남아 있는지로 차단 여부를 판정하면, 10분이 지나도 기록이 지워지기 전까지 사용자가 계속 막힐 수 있었습니다.</p>}
@@ -308,7 +308,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
               fix={<p className="pd-p">중복 판정을 저장 시점의 DB에 맡겼습니다. 인증정보의 SHA-256 지문을 함께 저장하고, 삭제되지 않은 행에만 적용되는 부분 유니크 인덱스를 두었습니다. 동시에 들어온 중복 등록은 DB 제약이 막고, 삭제한 뒤 다시 등록하는 것은 허용됩니다. 사전 조회는 사용자에게 중복을 안내하는 용도로만 남겼습니다.</p>}
             />
 
-            <h4 className="pp-case-sub">남은 운영자 수를 믿어도 될까</h4>
+            <h4 className="pp-case-sub">남은 운영자 수를 믿어도 될까?</h4>
             <Trouble
               problem={<p className="pd-p">운영자는 최소 한 명 남아 있어야 합니다. 그런데 운영자 A와 B가 동시에 서로를 강등하면 운영자가 0명이 될 수 있었습니다. 운영자가 0명이 되면 운영자 권한을 되돌려 줄 사람도 남지 않습니다.</p>}
               cause={<p className="pd-p">두 요청이 락 없이 남은 인원을 세어, 둘 다 "한 명 남는다"로 확인을 통과했습니다.</p>}
@@ -342,7 +342,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
               ]}
             />
 
-            <h4 className="pp-case-sub">감사 이력은 언제 저장해야 할까</h4>
+            <h4 className="pp-case-sub">감사 이력은 언제 저장해야 할까?</h4>
             <p className="pd-p">감사 이력은 누가 어떤 데이터를 무엇에서 무엇으로 바꿨는지 남기는 기록입니다. 서비스마다 기록 코드를 넣으면 빠뜨리는 경로가 생길 수 있어서 엔티티 공통 상위 클래스(<code>BaseEntity</code>)의 JPA 콜백이 감사 이벤트를 만들도록 공통화했습니다. 남은 문제는 이 이벤트를 언제 저장하느냐였고, 저장 시점에 따라 감사 이력 처리가 실패했을 때의 결과가 달라집니다.</p>
             <table className="pd-table">
               <thead>
@@ -403,7 +403,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
           <>
             <p className="pd-p">메시지가 많은 채팅에 들어가면 채팅 화면에 최신 메시지가 약 3.6초 뒤에야 보였습니다. 채팅방에 들어갈 때마다 매번 3초 넘게 기다려야 했던 것입니다. API는 0.1초 안에 응답했으므로 느린 것은 서버가 아니라 응답을 받은 뒤의 브라우저 처리였습니다. 그래서 Chrome Performance로 채팅 화면의 렌더링 과정을 나눠 보고, 진입할 때와 입력할 때 화면을 느리게 만드는 원인을 하나씩 줄였습니다.</p>
 
-            <h4 className="pp-case-sub">같은 목록을 왜 20번이나 다시 그릴까</h4>
+            <h4 className="pp-case-sub">같은 목록을 왜 20번이나 다시 그릴까?</h4>
             <Trouble
               problem={<p className="pd-p">진입 시간 가운데 약 2.3초가 같은 메시지 목록을 20번 다시 그리는 데 쓰였습니다.</p>}
               cause={
@@ -421,7 +421,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
             />
             <ChatSketch variant="rerender" label="진입 스크롤 중 말풍선 전체를 다시 그리던 화면과 memo를 적용한 뒤의 화면" />
 
-            <h4 className="pp-case-sub">대화 기록을 처음부터 전부 그려야 할까</h4>
+            <h4 className="pp-case-sub">대화 기록을 처음부터 전부 그려야 할까?</h4>
             <Trouble
               problem={<p className="pd-p">반복 렌더링 말고도 첫 렌더 자체가 무거웠습니다. 처음 진입할 때 첫 렌더 동안 화면이 약 0.5초 멈췄습니다.</p>}
               cause={<p className="pd-p">채팅 화면이 대화 기록 전체를 한 번에 받아 그렸습니다. 브라우저는 화면을 그리는 작업과 사용자 입력 처리를 같은 메인 스레드에서 하므로, 말풍선을 한꺼번에 많이 만드는 동안에는 화면이 멈춘 것처럼 보입니다.</p>}
