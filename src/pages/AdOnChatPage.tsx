@@ -1,3 +1,4 @@
+import { LeftOutlined } from '@ant-design/icons'
 import { RoleChips, TechChips } from '../components/Chips'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FEATURED } from '../data/projects'
@@ -176,21 +177,21 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
                 ))}
               </section>
             ))}
-            <p className="pp-end">
-              <a
-                href="/#projects"
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
-                  e.preventDefault()
-                  onBack()
-                }}
-              >
-                <span aria-hidden="true">←</span> 프로젝트 목록
-              </a>
-            </p>
           </div>
         </div>
       </div>
+      {/* 어디까지 읽었든 한 번에 돌아가도록 화면 아래 가운데에 떠 있는 목록 버튼. 헤더 경로와 본문 끝 링크를 대신한다 */}
+      <a
+        className="pp-back"
+        href="/#projects"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+          e.preventDefault()
+          onBack()
+        }}
+      >
+        <LeftOutlined aria-hidden="true" /> 프로젝트 목록
+      </a>
     </main>
   )
 }
