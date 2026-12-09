@@ -6,8 +6,8 @@ import { useThemeMode } from './ThemeContext'
 // global.css 의 :root / [data-theme="dark"] 토큰과 같은 값을 antd 토큰으로 옮긴다.
 // antd 는 CSS 변수를 토큰 값으로 받지 못하는 곳(색 파생 계산)이 있어서 hex 로 적는다.
 const PALETTE = {
-  light: { bg: '#ffffff', container: '#ffffff', elevated: '#ffffff', text: '#1d1d1f', border: '#e8e8ed', fill: '#f5f5f7', accent: '#c92a32', hover: '#a51f27' },
-  dark: { bg: '#0b0c10', container: '#25272d', elevated: '#0b0c10', text: '#f5f5f7', border: 'rgba(255,255,255,0.1)', fill: '#191b20', accent: '#ff4d4f', hover: '#ff8f8a' },
+  light: { bg: '#ffffff', container: '#ffffff', elevated: '#ffffff', text: '#191c21', border: '#eceef1', fill: '#f4f5f7', accent: '#2f7d3e', hover: '#256632' },
+  dark: { bg: '#101114', container: '#262930', elevated: '#101114', text: '#f2f4f6', border: 'rgba(255,255,255,0.08)', fill: '#1a1c21', accent: '#a6ecb0', hover: '#c0f3c8' },
 } as const
 
 const FONT_BODY = "'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif"
@@ -36,7 +36,7 @@ export default function AntdTheme({ children }: { children: ReactNode }) {
           colorBorderSecondary: p.border,
           colorFillSecondary: p.fill,
           borderRadius: 12,
-          borderRadiusLG: 18,
+          borderRadiusLG: 20,
           borderRadiusSM: 6,
           fontFamily: FONT_BODY,
           fontFamilyCode: FONT_MONO,

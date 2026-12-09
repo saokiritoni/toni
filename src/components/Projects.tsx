@@ -1,7 +1,5 @@
-import type { MouseEvent } from 'react'
+import { Fragment, type MouseEvent } from 'react'
 import { FEATURED, OTHER_PROJECTS, type OtherProject, type ProjectKey } from '../data/projects'
-import { PROJECT_PIXELS, SECTION_PIXELS } from '../data/pixels'
-import PixelArt from './PixelArt'
 import { RoleChips, TechChips } from './Chips'
 
 type OpenHandler = (key: ProjectKey) => void
@@ -29,16 +27,13 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
   return (
     <article className="pcard pcard-feat" data-reveal>
       <div className="feat-panel">
-        <div className="feat-heading thumb-head">
-          <div>
-            <span className="project-org">{p.org}</span>
-            <h3 className="feat-title">
-              <a className="pcard-link" href="/projects/adonchat" onClick={onClick}>
-                {p.title}
-              </a>
-            </h3>
-          </div>
-          <PixelArt pattern={PROJECT_PIXELS[p.key]} className="thumb-pixel" />
+        <div className="feat-heading">
+          <span className="project-org">{p.org}</span>
+          <h3 className="feat-title">
+            <a className="pcard-link" href="/projects/adonchat" onClick={onClick}>
+              {p.title}
+            </a>
+          </h3>
         </div>
         <p className="feat-catch">{p.catch}</p>
         {/* 바닥 줄에 기간과 이동 표시를 함께 둔다. 오른쪽은 영역별 요약만 두어 두 열의 바닥을 맞출 필요가 없다 */}
@@ -65,15 +60,11 @@ function FeaturedCard({ onOpen }: { onOpen: OpenHandler }) {
 
 /**
  * 그 밖의 프로젝트 목록의 한 줄. 제목을 <button> 으로 두고, 버튼의 ::after 가 줄 전체를 덮어 상세 모달을 연다.
- * 상자와 구분선 없이 간격으로 나누고, 누를 수 있다는 표시는 hover 때의 옅은 면과 오른쪽 화살표로 준다.
- * 프로젝트 색(--tone)은 아이콘 타일에만 쓴다.
+ * 줄 사이는 가는 구분선으로 나누고, 누를 수 있다는 표시는 hover 때의 옅은 면과 오른쪽 화살표로 준다.
  */
 function OtherRow({ project: p, onOpen }: { project: OtherProject; onOpen: OpenHandler }) {
   return (
-    <li className={`orow tone-${p.thumb.tone}`}>
-      <span className="orow-icon" aria-hidden="true">
-        <PixelArt pattern={PROJECT_PIXELS[p.key]} cell={4} />
-      </span>
+    <li className="orow">
       <div className="orow-main">
         <span className="project-org">{p.org}</span>
         <div className="orow-titleline">
@@ -84,7 +75,20 @@ function OtherRow({ project: p, onOpen }: { project: OtherProject; onOpen: OpenH
           </h4>
           <RoleChips roles={p.roles} />
         </div>
-        <p className="orow-summary">{p.summary}</p>
+        <p className="orow-summary">
+          {/* \n 자리에서 넓은 화면만 줄을 바꾼다. 좁은 화면에서는 줄바꿈을 숨기고 앞의 띄어쓰기로 이어 읽는다 */}
+          {p.summary.split('\n').map((line, i) => (
+            <Fragment key={i}>
+              {i > 0 && (
+                <>
+                  {' '}
+                  <br className="br-wide" />
+                </>
+              )}
+              {line}
+            </Fragment>
+          ))}
+        </p>
         <TechChips tech={p.stack} className="orow-stack" />
       </div>
       <span className="orow-arrow" aria-hidden="true">→</span>
@@ -97,7 +101,6 @@ export default function Projects({ onOpen }: { onOpen: OpenHandler }) {
     <section className="section" id="projects" aria-labelledby="projects-title">
       <div className="container-inner">
         <div className="section-head" data-reveal>
-          <PixelArt pattern={SECTION_PIXELS.projects} cell={4} className="section-mark" />
           <h2 className="section-title" id="projects-title">
             Projects
           </h2>

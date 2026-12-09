@@ -25,7 +25,7 @@ const loadPage = () => (pageChunk ??= import('./pages/AdOnChatPage').then((m) =>
 
 /**
  * 첫 화면과 상세 페이지를 바꾸는 갱신을 화면 전환(View Transition)으로 감싼다.
- * 카드와 상세 페이지의 제목, 픽셀 아이콘만 이어지고 나머지는 짧게 바뀐다.
+ * 헤더는 그대로 두고, 이전 화면은 짧게 흐려지고 새 화면이 떠오른다. 상세 모달이 열리는 움직임과 같다(global.css 의 SCREEN MOTION).
  * 지원하지 않는 브라우저와 모션 감소 설정에서는 기다리지 않고 바로 바꾼다.
  */
 function transition(update: (page?: PageComponent) => void, needPage = false) {

@@ -1,4 +1,5 @@
-import { Image } from 'antd'
+import { ExportOutlined } from '@ant-design/icons'
+import { Image, Typography } from 'antd'
 import archFull from '../assets/intern-architecture.png'
 import archImg from '../assets/intern-architecture-1600.png'
 import FlowDiagram from '../components/FlowDiagram'
@@ -9,8 +10,8 @@ import TechBlock from './TechBlock'
 export default function AdAnalyticsDetail() {
   return (
     <>
-      <ProjectMeta projectKey="ad-analytics" facts={['2026.02 – 2026.03 (2주)']} />
       <p className="pd-catch">자연어 질문으로 광고 성과를 조회하는 AI 분석 서비스</p>
+      <ProjectMeta projectKey="ad-analytics" facts={['2026.02 – 2026.03 (2주)']} />
 
       <div className="pd-block">
         <h4>개요</h4>
@@ -88,6 +89,10 @@ export default function AdAnalyticsDetail() {
       </div>
 
       <TechBlock projectKey="ad-analytics" />
+
+      <div className="pd-block">
+        <Typography.Link className="pd-link" href="https://kiritoni.tistory.com/55" target="_blank" rel="noopener">관련 글: AWS Athena 쿼리 성능 최적화하기 <ExportOutlined /></Typography.Link>
+      </div>
     </>
   )
 }
