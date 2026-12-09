@@ -32,7 +32,7 @@ export default function FarmDetail() {
                 <>
                   <div className="pd-ba stack">
                     <div className="ba-col problem"><span className="ba-label">문제</span><p>Google Analytics와 MS Clarity로 모니터링하던 중 해외에서 들어오는 비정상 트래픽을 발견했습니다. 실제 사용자가 이용 중인 서비스라 운영을 멈추지 않고 대응해야 했습니다.</p></div>
-                    <div className="ba-col after"><span className="ba-label">해결</span><p>서비스 이용자가 Farm System 회원과 신규 지원자로 한정되므로, ALB에 AWS WAF를 적용해 한국에서 오는 접속만 허용했습니다. 서비스를 멈추지 않고 비정상 트래픽 14,000건을 차단했습니다.</p></div>
+                    <div className="ba-col after"><span className="ba-label">해결</span><p>이용자가 Farm System 회원과 신규 지원자로 한정되므로, ALB에 AWS WAF를 적용해 한국에서 오는 접속만 허용했습니다. 서비스를 멈추지 않은 채 비정상 트래픽 14,000건을 차단했습니다.</p></div>
                   </div>
                 </>
               ),

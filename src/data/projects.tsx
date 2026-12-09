@@ -35,15 +35,15 @@ export const FEATURED: FeaturedProject = {
   modalTitle: 'AdOnChat',
   org: 'NHN AD',
   catch: 'AI Agent 기반 검색광고 운영 솔루션',
-  role: 'Frontend, Backend',
+  role: 'Frontend, Backend, AI',
   period: '2026.05 – 현재',
-  tech: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'TypeScript', 'React'],
+  tech: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'TypeScript', 'React', 'Python'],
   title: 'AdOnChat',
   overview: '광고 계정을 연동해 대량 광고 작업을 처리하고, 자연어로 광고 데이터를 조회하고 분석하는 B2B 광고 운영 솔루션',
   points: [
-    '운영 감시 보강과 실제 메모리 장애 원인 추적',
-    'Google Ads 동적 조회와 단계별 응답 검증',
-    '긴 채팅의 최신 메시지 표시 시간 단축',
+    '앱이 멈춰도 알 수 있도록 앱 바깥에 감시 신호 추가',
+    '모델은 조회 명세만 쓰고, 검증과 쿼리 생성은 코드가 맡는 동적 조회',
+    '서버가 아니라 브라우저 렌더링에서 찾은 채팅 지연 원인',
   ],
 }
 
@@ -82,7 +82,7 @@ export const GRID_PROJECTS: GridProject[] = [
     title: 'Farm System 동아리 홈페이지',
     points: [
       '디자이너와 개발자 약 20명의 팀을 이끌며 동아리 홈페이지 개발과 운영',
-      '170명 이상의 회원이 실제로 사용하는 서비스 운영',
+      '지원서 접수와 회원 커뮤니티를 170명 이상의 회원이 사용',
       '운영 중 비정상 트래픽 차단과 암호화된 RDS의 계정 간 이전 처리',
     ],
     stack: ['Spring Boot', 'AWS WAF', 'RDS', 'Docker'],

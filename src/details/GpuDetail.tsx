@@ -21,8 +21,8 @@ export default function GpuDetail() {
       <div className="pd-block">
         <h4>핵심 기능</h4>
         <ul className="pd-sublist">
-          <li><b>자원 프로비저닝</b>: Linux 서버 계정을 만들고 Kubernetes 자원을 할당합니다.</li>
-          <li><b>자원 수명 관리</b>: 만료 기한이 지난 Pod와 웹 계정을 찾아 회수하고, 만료 예정 / 삭제 알림을 Slack과 Email로 보냅니다.</li>
+          <li>신청 정보로 Linux 서버 계정을 만들고 Kubernetes 자원을 할당합니다.</li>
+          <li>만료 기한이 지난 Pod와 웹 계정을 찾아 회수하고, 만료 예정과 삭제 알림을 Slack과 Email로 보냅니다.</li>
         </ul>
       </div>
 
@@ -64,7 +64,7 @@ export default function GpuDetail() {
 
       <div className="pd-block">
         <h4>돌아보며</h4>
-        <p className="pd-p">처음에는 명령어와 입력값을 여러 번 확인하는 것이 실수를 막는 최선이라고 생각했습니다. 같은 작업을 반복하면서, 확인을 더 꼼꼼히 하기보다 사람이 확인해야 하는 지점 자체를 줄이는 쪽으로 생각이 바뀌었고, 이것이 Script를 거쳐 Web UI까지 만든 계기가 됐습니다.</p>
+        <p className="pd-p">처음에는 명령어와 입력값을 여러 번 확인하는 것이 실수를 막는 최선이라고 생각했습니다. 같은 작업을 반복하면서 확인을 더 꼼꼼히 하기보다 사람이 확인해야 하는 지점 자체를 줄여야 한다고 생각이 바뀌었고, 그래서 Script를 거쳐 Web UI까지 만들었습니다.</p>
         <Typography.Link className="pd-link" href="https://kiritoni.tistory.com/50" target="_blank" rel="noopener">관련 글: 1년간 GPU 서버 관리자로 일하며 배운 것 <ExportOutlined /></Typography.Link>
       </div>
     </>
