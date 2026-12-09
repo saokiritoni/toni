@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import PixelArt from '../components/PixelArt'
 import { PROJECT_PIXELS } from '../data/pixels'
 import { FEATURED } from '../data/projects'
-import { ADONCHAT_GROUPS, ADONCHAT_OVERVIEW } from '../details/adonchatCases'
+import { ADONCHAT_GROUPS } from '../details/adonchatCases'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
 
 /** 목차 항목. 묶음마다 사례 제목을 올린다 */
@@ -126,7 +126,6 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
             <RoleChips roles={p.roles} />
             <span>{p.period}</span>
           </div>
-          <p className="pd-p pp-overview">{ADONCHAT_OVERVIEW}</p>
           {/* 카드 미리보기와 같은 영역별 요약이지만, 여기서는 아래 목차와 겹쳐 보이지 않도록 구분선 없는 짧은 불릿으로 둔다 */}
           <ul className="pp-scope" aria-label="맡은 영역">
             {p.points.map((pt) => (
