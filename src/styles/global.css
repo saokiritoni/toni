@@ -11,6 +11,7 @@
   /* 제목은 --text, 긴 본문은 조금 옅은 --text-body, 측정 조건과 날짜는 --text-dim */
   --text:#191c21; --text-body:#4a5260; --text-dim:#7f8792;
   --accent:#2f7d3e; --hover:#256632; --leaf:#16875a; --danger:#d6372f;
+  --ai-grad-from:#2f9e4a; --ai-grad-to:#14b8a6;
   --accent-soft:#bdf0c0; --accent-soft-hover:#a8e8ae; --on-accent:#13301c;
   /* 제목 강조어 밑에 깔리는 형광펜 */
   --accent-mark:#bdf0c0;
@@ -51,6 +52,7 @@
   --surface-100:#262930; --surface-300:#1a1c21; --surface-400:#1a1c21; --surface-500:#2c3037;
   --text:#f2f4f6; --text-body:#c5cad1; --text-dim:#8d949e;
   --accent:#a6ecb0; --hover:#c0f3c8; --leaf:#3fc485; --danger:#ff6b6b;
+  --ai-grad-from:#a6ecb0; --ai-grad-to:#5eead4;
   --accent-soft:#a6ecb0; --accent-soft-hover:#c0f3c8; --on-accent:#0f2a17;
   --accent-mark:color-mix(in srgb,#a6ecb0 30%,transparent);
   --accent-tint:color-mix(in srgb,#a6ecb0 14%,transparent);
@@ -515,6 +517,29 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .pp-scope{max-width:760px;margin:0;padding-left:20px;list-style:disc;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-body);line-height:1.75;color:var(--text-body);word-break:keep-all}
 .pp-scope li::marker{color:var(--text-dim)}
 .pp-scope strong{font-weight:700;color:var(--text);margin-right:4px}
+/* AI 요약: 회색 면 하나에 사례마다 이름과 한 줄 요약. 이름은 그 사례로 가는 링크다 */
+.pp-summary{max-width:900px;margin-top:32px;padding:28px 32px 30px;border-radius:var(--r-feat);background:var(--surface-300)}
+.pp-summary-title{display:flex;align-items:center;gap:6px;font-size:var(--fs-ui);font-weight:700;color:var(--text);cursor:pointer;list-style:none;border-radius:var(--r-compact);transition:color var(--m-fast) var(--ease)}
+.pp-summary-title::-webkit-details-marker{display:none}
+.pp-summary-title:hover .pp-summary-chevron{color:var(--text)}
+.pp-summary-title:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* 접힘 표시. 펼친 상태를 알리는 회전만 둔다 */
+.pp-summary-chevron{margin-left:auto;color:var(--text-dim);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-90deg);transition:transform .25s var(--ease)}
+.pp-summary[open] .pp-summary-chevron{transform:none}
+.pp-summary[open] > ul{margin-top:14px;animation:fadeIn .2s var(--ease)}
+/* 반짝임 아이콘은 배경 없이 초록에서 민트로 이어지는 그라데이션으로 칠한다. 사이트에서 그라데이션은 이 아이콘에만 쓴다 */
+.pp-summary-icon{flex:none;fill:url(#pp-summary-grad);transition:transform .45s var(--ease-spring)}
+/* 제목에 올리면 별이 살짝 돌며 커진다. 누를 수 있다는 신호다 */
+.pp-summary-title:hover .pp-summary-icon{transform:rotate(18deg) scale(1.15)}
+.pp-summary-title:active .pp-summary-icon{transform:rotate(18deg) scale(1)}
+.pp-grad-from{stop-color:var(--ai-grad-from)}
+.pp-grad-to{stop-color:var(--ai-grad-to)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.pp-summary ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.pp-summary li{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:20px;align-items:baseline}
+.pp-summary a{font-size:var(--fs-ui);font-weight:700;color:var(--text);transition:color var(--m-fast) var(--ease)}
+.pp-summary a:hover{color:var(--accent)}
+.pp-summary p{font-size:var(--fs-ui);line-height:1.7;color:var(--text-body);word-break:keep-all;text-wrap:pretty}
 .pp-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
 /* 데스크톱 목차: 상자 없이 세로선과 현재 항목 표시만 두어 본문보다 눈에 덜 띄게 한다 */
 .pp-toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px;font-size:var(--fs-small)}
@@ -661,6 +686,8 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
   .skills-row{grid-template-columns:1fr;gap:8px}
   .creds-grid{grid-template-columns:1fr}
   .pp-layout{grid-template-columns:minmax(0,1fr);gap:36px}
+  .pp-summary{padding:22px 24px 24px}
+  .pp-summary li{grid-template-columns:minmax(0,1fr);row-gap:2px}
   /* 좁은 화면에서는 목차가 본문 위에 놓이므로 고정하지 않고, 아래 구분선으로만 본문과 나눈다 */
   .pp-toc{position:static;gap:14px;padding-bottom:24px;border-bottom:1px solid var(--border)}
 }

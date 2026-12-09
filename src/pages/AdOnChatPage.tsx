@@ -2,7 +2,7 @@ import { LeftOutlined } from '@ant-design/icons'
 import { RoleChips, TechChips } from '../components/Chips'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FEATURED } from '../data/projects'
-import { ADONCHAT_GROUPS } from '../details/adonchatCases'
+import { ADONCHAT_GROUPS, ADONCHAT_SUMMARY } from '../details/adonchatCases'
 import { scrollToElement } from '../lib/scroll'
 
 /** 목차 항목. 묶음마다 사례 제목을 올린다 */
@@ -127,6 +127,42 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
               </li>
             ))}
           </ul>
+          {/* AI 가 사례 다섯 개를 한 줄씩 줄인 요약. 처음에는 펼쳐 두고, 제목을 눌러 접고 펼친다. 항목을 누르면 그 사례로 옮긴다 */}
+          <details className="pp-summary" open>
+            <summary className="pp-summary-title">
+              {/* AI 가 쓴 글임을 알리는 반짝임 아이콘. 장식 아이콘 금지 규칙의 예외로 사용자가 요청했다 */}
+              <svg className="pp-summary-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pp-summary-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" className="pp-grad-from" />
+                    <stop offset="1" className="pp-grad-to" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 2.5c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7Z" />
+                <path d="M19 14.5c.25 2.1 1.15 3 3.25 3.25-2.1.25-3 1.15-3.25 3.25-.25-2.1-1.15-3-3.25-3.25 2.1-.25 3-1.15 3.25-3.25Z" />
+              </svg>
+              AI 요약
+              <svg className="pp-summary-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <ul>
+              {ADONCHAT_SUMMARY.map((it) => (
+                <li key={it.target}>
+                  <a
+                    href={`#${it.target}`}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      jumpTo(it.target)
+                    }}
+                  >
+                    {it.label}
+                  </a>
+                  <p>{it.text}</p>
+                </li>
+              ))}
+            </ul>
+          </details>
         </header>
 
         <div className="pp-layout">
