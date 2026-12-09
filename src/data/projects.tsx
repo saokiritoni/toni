@@ -70,9 +70,9 @@ export const OTHER_PROJECTS: OtherProject[] = [
   },
   {
     key: 'ad-analytics',
-    modalTitle: 'AI 기반 광고 분석 서비스 / NHN AD 인턴 과제',
-    org: 'NHN AD',
-    title: '[인턴 과제] 자연어 광고 분석 서비스',
+    modalTitle: '자연어 광고 분석 서비스',
+    org: 'NHN AD (Intern)',
+    title: '자연어 광고 분석 서비스',
     summary: '광고 데이터 수집부터, 자연어 분석 및 리포트까지 2주 만에 MVP로 완성하기',
     roles: ['Frontend', 'Backend', 'DevOps'],
     stack: ['AWS Bedrock', 'Athena', 'Glue', 'S3', 'Lambda', 'EventBridge'],

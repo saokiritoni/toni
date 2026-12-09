@@ -28,10 +28,10 @@ export default function GpuDetail() {
 
       <div className="pd-block">
         <h4>화면</h4>
-        {/* 신청서를 크게, 관리 화면 두 장을 오른쪽에 쌓아 둔다. 누르면 세 장을 넘겨 가며 크게 본다 */}
+        {/* 본문을 밀어내지 않도록 같은 크기의 썸네일 세 장을 한 줄에 둔다. 누르면 세 장을 넘겨 가며 크게 본다 */}
         <Image.PreviewGroup>
           <div className="pd-shots">
-            <figure className="pd-shot is-main">
+            <figure className="pd-shot">
               <Image src={applyImg} alt="서버 신청서 화면. 우분투 계정명, 사용 만료일, GPU 기종을 선택해 서버를 신청한다" width="100%" preview={{ cover: <span className="pd-figure-cover">크게 보기</span> }} />
               <figcaption>서버 신청서</figcaption>
             </figure>
@@ -67,10 +67,8 @@ export default function GpuDetail() {
               title: '알림 전송과 자원 정리 분리',
               content: (
                 <>
-                  <p className="pd-p">Slack 알림 실패가 자원 정리를 중단시키지 않도록 두 작업을 분리했습니다.</p>
-                  <p className="pd-p">만료 계정과 컨테이너를 정리하는 중에 알림이 몰려 Slack Rate Limit(429)에 걸리면 정리 작업까지 멈췄습니다. 정리가 멈추면 만료된 계정과 컨테이너가 회수되지 않고 그대로 남습니다.</p>
-                  <p className="pd-p">정리와 알림 전송이 한 흐름에 묶여 있어, 알림 전송 실패가 곧 정리 작업의 실패가 됐기 때문입니다. 그래서 정리 작업은 알림을 Redis 큐에 넣고 다음 정리를 이어 가고, 별도 Consumer가 큐에서 알림을 꺼내 보내도록 바꿨습니다.</p>
-                  <p className="pd-p">알림은 DB 변경이 커밋된 뒤에만 큐에 넣어(<code>AFTER_COMMIT</code>), 롤백된 작업의 완료 알림이 나가지 않게 했습니다.</p>
+                  <p className="pd-p">만료 계정과 컨테이너를 정리하는 중에 알림이 몰려 Slack Rate Limit(429)에 걸리면 정리 작업까지 멈췄습니다. 정리와 알림 전송이 한 흐름에 묶여 있어, 알림 실패가 곧 정리 실패가 됐기 때문입니다. 정리가 멈추면 만료된 계정과 컨테이너가 회수되지 않고 그대로 남습니다.</p>
+                  <p className="pd-p">그래서 정리 작업은 알림을 Redis 큐에 넣고 다음 정리를 이어 가고, 별도 Consumer가 큐에서 알림을 꺼내 보내도록 나눴습니다. 알림은 DB 변경이 커밋된 뒤에만 큐에 넣어(<code>AFTER_COMMIT</code>), 롤백된 작업의 완료 알림이 나가지 않게 했습니다.</p>
                   <Typography.Link className="pd-link" href="https://kiritoni.tistory.com/52" target="_blank" rel="noopener">관련 글: Slack Rate Limit을 Redis 메시지 큐로 해결하기 <ExportOutlined /></Typography.Link>
                 </>
               ),

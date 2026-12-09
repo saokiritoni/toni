@@ -39,7 +39,7 @@ export default function AdAnalyticsDetail() {
             {
               label: '데이터 수집: 매일 03:00',
               steps: [
-                { actor: 'EventBridge Scheduler', title: '수집 일정 실행', sub: '매체마다 일정을 따로 둬요' },
+                { actor: 'EventBridge', title: '수집 일정 실행', sub: '매체마다 일정을 따로 둬요' },
                 { actor: 'SQS', title: '수집 요청 전달', sub: '매체마다 메시지 1건' },
                 { actor: 'Lambda', title: '광고 성과 수집', sub: 'Google Ads, Kakao Moment API를 호출해요' },
                 { actor: 'S3', title: 'Parquet 저장' },
@@ -52,7 +52,7 @@ export default function AdAnalyticsDetail() {
               steps: [
                 { actor: '사용자', title: '질문 입력', sub: '채팅 화면' },
                 { actor: 'Spring Boot', title: 'Bedrock 호출', sub: '질문과 조회 도구를 함께 넘겨요' },
-                { actor: 'Bedrock (Claude)', title: 'SQL 생성', sub: '질문을 해석해 조회 도구를 호출해요', tone: 'key' },
+                { actor: 'Bedrock', title: 'SQL 생성', sub: 'Claude가 질문을 해석해 조회 도구를 호출해요', tone: 'key' },
                 { actor: 'Athena', title: '광고 데이터 조회', sub: 'S3에 저장한 데이터를 읽어요' },
                 { actor: 'Spring Boot', title: '답변 스트리밍', sub: '조회 결과로 만든 답변을 SSE로 보내요' },
               ],
@@ -66,21 +66,25 @@ export default function AdAnalyticsDetail() {
         <WorkParts
           parts={[
             {
-              title: '조회 반복 횟수 제한',
+              title: '사용한 만큼 드는 비용을 예측하고 줄이기',
               content: (
-                <p className="pd-p">한 번의 조회로 답하기 어려운 질문은 앞선 조회 결과를 보고 다시 조회하게 했습니다. 다시 조회할 때마다 Bedrock 호출도 한 번씩 늘어나므로, 횟수에 제한이 없으면 질문 하나에 드는 비용을 예상할 수 없습니다. 그래서 조회 반복을 최대 5회로 제한했습니다.</p>
-              ),
-            },
-            {
-              title: '대시보드 조회 결과 캐싱',
-              content: (
-                <p className="pd-p">Athena는 조회할 때마다 S3의 데이터를 읽고, 읽은 데이터 양만큼 비용이 듭니다. 대시보드 결과를 Redis에 1시간 캐시해, 같은 조회가 다시 들어오면 Athena를 거치지 않고 캐시한 결과를 반환하게 했습니다.</p>
-              ),
-            },
-            {
-              title: '데이터 특성에 따른 S3 보관 정책',
-              content: (
-                <p className="pd-p">S3에 저장하는 파일마다 보관 기간을 다르게 정했습니다. Excel 다운로드 파일, Athena 조회 결과, 주간 리포트는 다시 쓰는 빈도와 필요한 보관 기간이 달랐기 때문입니다. Excel은 1일, Athena 결과는 7일 뒤 삭제하고, 오래 보관해야 하는 리포트는 Standard → IA → Glacier IR로 옮기도록 수명 주기 규칙을 구성했습니다.</p>
+                <>
+                  <p className="pd-p">Bedrock, Athena, S3는 모두 사용한 만큼 비용이 듭니다. 그래서 Bedrock 호출 횟수, Athena가 읽는 데이터 양, S3 저장 기간을 각각 제한했습니다.</p>
+                  <div className="pd-work-item">
+                    <h5>1. 조회 반복 횟수 제한</h5>
+                    <p className="pd-p">한 번의 조회로 답하기 어려운 질문은 앞선 조회 결과를 보고 다시 조회하게 했습니다. 다시 조회할 때마다 Bedrock 호출도 한 번씩 늘어나므로, 횟수에 제한이 없으면 질문 하나에 드는 비용을 예상할 수 없습니다. 그래서 조회 반복을 최대 5회로 제한했습니다.</p>
+                  </div>
+                  <div className="pd-work-item">
+                    <h5>2. 대시보드 조회 결과 캐싱</h5>
+                    <p className="pd-p">Athena는 조회할 때마다 S3의 데이터를 읽고, 읽은 데이터 양만큼 비용이 듭니다. 광고 데이터는 매일 03:00 수집 때만 바뀌므로, 다음 수집 전까지 같은 대시보드 조회는 같은 결과를 반환합니다.</p>
+                    <p className="pd-p">그래서 대시보드 결과를 Redis에 1시간 캐시해, 같은 조회가 다시 들어오면 Athena를 거치지 않고 캐시한 결과를 반환하게 했습니다. 서버를 늘려도 캐시를 함께 쓸 수 있도록 서버 메모리 대신 Redis에 두었고, 대시보드 응답 시간은 약 99.6% 줄었습니다.</p>
+                  </div>
+                  <div className="pd-work-item">
+                    <h5>3. 파일 성격에 따른 S3 보관 기간</h5>
+                    <p className="pd-p">S3에 저장하는 파일은 다시 읽히는 방식이 달라 보관 기간을 따로 정했습니다. Excel 다운로드 링크는 1시간 뒤 만료되므로 파일은 1일 뒤 삭제하고, Athena 조회 결과는 다시 쓰지 않는 임시 파일이라 7일 뒤 삭제했습니다.</p>
+                    <p className="pd-p">주간 리포트는 과거 리포트를 다시 조회하는 기능이 있어 지우지 않고, Standard → IA → Glacier IR 순으로 옮기도록 수명 주기 규칙을 구성했습니다. 옮기는 시점은 광고 계약 주기에 맞췄고, 리포트의 GB당 월 저장 단가는 Standard의 $0.023에서 Glacier IR의 $0.004로 낮아집니다.</p>
+                  </div>
+                </>
               ),
             },
           ]}

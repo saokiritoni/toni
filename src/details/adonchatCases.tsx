@@ -250,7 +250,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
               </thead>
               <tbody>
                 <tr><td>서버 관리</td><td>노드를 늘 띄워 두고 관리해요</td><td>없어요</td></tr>
-                <tr><td>비용</td><td>요청이 적어도 노드 비용이 고정으로 나가요</td><td>쓴 만큼만 내요</td></tr>
+                <tr><td>비용</td><td>요청이 적어도 노드 비용이 고정으로 나가요</td><td>사용한 만큼만 내요</td></tr>
                 <tr><td>응답 속도</td><td>메모리에서 읽어 더 빨라요</td><td>Redis보다 느려요</td></tr>
               </tbody>
             </table>
