@@ -223,9 +223,7 @@ main > .section{border-top:1px solid var(--border)}
 /* 카드 전체가 눌린다는 표시. 실제 링크는 제목이고, 이 버튼 모양은 hover 때 함께 진해진다 */
 .feat-cta{flex:none;display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;
   background:var(--accent-soft);color:var(--on-accent);transition:background-color var(--m-fast) var(--ease)}
-.feat-cta svg{transition:transform .35s var(--ease-spring)}
 .pcard-feat:hover .feat-cta{background:var(--accent-soft-hover)}
-.pcard-feat:hover .feat-cta svg{transform:translate(2px,-2px)}
 /* 영역별 요약 세 칸. 칸 사이는 간격으로만 나누고, 위에 가는 선 하나로 소개와 나눈다 */
 .feat-points{list-style:none;margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--border-med);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .feat-points > li{display:flex;flex-direction:column;gap:4px;word-break:keep-all}
@@ -382,8 +380,6 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .work-parts .ant-collapse-panel{background:transparent;border-top:0}
 .work-parts.ant-collapse>.ant-collapse-item>.ant-collapse-header{transition:background-color var(--m-fast) var(--ease)}
 .work-parts.ant-collapse>.ant-collapse-item>.ant-collapse-header:hover{background:var(--surface-500)}
-.work-parts .ant-collapse-expand-icon{transition:transform .3s var(--ease-spring)}
-.work-parts .ant-collapse-header:hover .ant-collapse-expand-icon{transform:translateY(2px)}
 .work-parts .ant-collapse-panel>.ant-collapse-body{padding:2px 22px 24px}
 .work-part-label{display:flex;flex-direction:column;gap:2px}
 .work-part-no{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--accent)}
