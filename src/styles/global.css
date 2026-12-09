@@ -188,8 +188,7 @@ main > .section{border-top:1px solid var(--border)}
 .pcard-link:focus-visible{outline:none}
 .pcard:has(.pcard-link:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
 /* 프로젝트 영역은 "대표 프로젝트"와 "그 밖의 프로젝트" 두 묶음이다. 같은 모양의 작은 라벨로 두 묶음을 나란히 읽게 한다 */
-/* 묶음 라벨은 카드와 목록 안 글자(안쪽 여백 36px, 모바일 24px)와 같은 선에서 시작해, 섹션 제목보다 왼쪽으로 튀어나와 보이지 않게 한다 */
-.projects-label{font-family:var(--f-body);font-size:var(--fs-ui);font-weight:600;letter-spacing:-.01em;color:var(--text-dim);margin:0 0 16px;padding-left:36px}
+.projects-label{font-family:var(--f-body);font-size:var(--fs-ui);font-weight:600;letter-spacing:-.01em;color:var(--text-dim);margin:0 0 16px}
 .others{margin-top:64px}
 .others .projects-label{margin-bottom:4px}
 /* 그 밖의 프로젝트: 줄 사이를 가는 선으로 나눈 목록. 줄 안쪽 여백만큼 바깥으로 넓혀 글자 시작선을 대표 카드와 맞춘다 */
@@ -672,7 +671,6 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
   .nav-anchor,.header-right .nav-ext{display:none}
   .nav-toggle{display:inline-flex}
   .others .projects-label{margin-bottom:6px}
-  .projects-label{padding-left:24px}
   .orow{padding:20px 24px}
   .orow + .orow::before{left:24px;right:24px}
   .about-col{padding:28px 24px 32px}
