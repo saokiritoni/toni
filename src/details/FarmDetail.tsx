@@ -7,8 +7,8 @@ import TechBlock from './TechBlock'
 export default function FarmDetail() {
   return (
     <>
-      <ProjectMeta projectKey="farm" facts={['2025.01 – 2026.02 (1년)', '동아리']} />
       <p className="pd-catch">동아리 공식 홈페이지와 회원 커뮤니티의 AWS 인프라 운영</p>
+      <ProjectMeta projectKey="farm" facts={['2025.01 – 2026.02 (1년)', '동아리']} />
 
       <div className="pd-block">
         <h4>개요</h4>

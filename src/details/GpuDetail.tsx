@@ -10,8 +10,8 @@ import TechBlock from './TechBlock'
 export default function GpuDetail() {
   return (
     <>
-      <ProjectMeta projectKey="gpu" facts={['2025.07 – 2026.02 (8개월)', '서버 15대 / GPU 81개+']} />
       <p className="pd-catch">GPU 서버 사용 신청부터 자원 생성과 회수까지 관리하는 웹 서비스</p>
+      <ProjectMeta projectKey="gpu" facts={['2025.07 – 2026.02 (8개월)', '서버 15대 / GPU 81개+']} />
 
       <div className="pd-block">
         <h4>개요</h4>

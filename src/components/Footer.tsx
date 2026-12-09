@@ -1,17 +1,8 @@
-import { APPLE } from '../data/pixels'
 import { BLOG_URL, EMAIL, GITHUB_URL } from '../data/profile'
-import PixelArt from './PixelArt'
 
 const LINKS = [
   { label: 'GitHub', href: GITHUB_URL },
   { label: 'Blog', href: BLOG_URL },
-]
-
-/** 다크 모드에서만 작은 사과 곁에 보이는 별. 첫 화면의 밤 분위기를 한 번 더 잇는다 */
-const STARS = [
-  { x: -16, y: 8 },
-  { x: -5, y: -12, plus: true },
-  { x: -20, y: 40 },
 ]
 
 export default function Footer() {
@@ -20,17 +11,9 @@ export default function Footer() {
       <div className="container-inner">
         <div className="footer-row">
           <div className="footer-brand">
-            <span className="footer-mark">
-              <PixelArt pattern={APPLE} cell={4} static className="footer-apple" />
-              <span className="night-stars" aria-hidden="true">
-                {STARS.map((s, i) => (
-                  <span key={i} className={`star${s.plus ? ' plus' : ''}`} style={{ left: `${s.x}px`, top: `${s.y}px` }} />
-                ))}
-              </span>
-            </span>
             <div>
               <div className="wordmark footer-wordmark">
-                Soeun Lee<span className="dot" aria-hidden="true" />
+                Soeun Lee
               </div>
               <p className="footer-meta">
                 <a href={`mailto:${EMAIL}`} className="footer-mail">

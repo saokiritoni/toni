@@ -1,5 +1,3 @@
-import PixelArt from './PixelArt'
-import { ABOUT_PIXELS, SECTION_PIXELS } from '../data/pixels'
 
 /**
  * About 은 소프트 스킬을 행동으로 보여 준다. 제목은 태도 한 문장, 본문은 실제 장면이다.
@@ -25,7 +23,6 @@ export default function About() {
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="container-inner">
         <div className="section-head" data-reveal>
-          <PixelArt pattern={SECTION_PIXELS.about} cell={4} className="section-mark" />
           <h2 className="section-title" id="about-title">
             About
           </h2>
@@ -33,10 +30,7 @@ export default function About() {
         <div className="about-cols">
           {ABOUT_ITEMS.map(({ title, body }, i) => (
             <div className="about-col" data-reveal key={i}>
-              <div className="about-card-top">
-                <PixelArt pattern={ABOUT_PIXELS[i]} cell={7} />
-                <span className="about-idx">{String(i + 1).padStart(2, '0')}</span>
-              </div>
+              <span className="about-idx">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="about-title">{title}</h3>
               <p>{body}</p>
             </div>

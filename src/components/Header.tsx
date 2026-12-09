@@ -37,7 +37,7 @@ export default function Header({ page, onHome, onList }: { page?: string; onHome
         <div className="header-row">
           <div className="header-left">
             <a className="wordmark" href={page ? '/' : '#top'} aria-label="Soeun Lee 홈" onClick={page ? appLink(onHome) : undefined}>
-              Soeun Lee<span className="dot" aria-hidden="true" />
+              Soeun Lee
             </a>
             {page && (
               <nav className="crumb" aria-label="현재 위치">
@@ -93,7 +93,7 @@ export default function Header({ page, onHome, onList }: { page?: string; onHome
         rootClassName="nav-drawer-root"
         placement="right"
         size={280}
-        title="Soeun Lee."
+        title="Soeun Lee"
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
       >

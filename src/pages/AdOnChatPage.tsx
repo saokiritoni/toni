@@ -1,7 +1,5 @@
 import { RoleChips, TechChips } from '../components/Chips'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import PixelArt from '../components/PixelArt'
-import { PROJECT_PIXELS } from '../data/pixels'
 import { FEATURED } from '../data/projects'
 import { ADONCHAT_GROUPS } from '../details/adonchatCases'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
@@ -110,16 +108,13 @@ export default function AdOnChatPage({ onBack }: { onBack: () => void }) {
   return (
     <main className="pp" id="top">
       <div className="container-inner">
-        {/* 색 띠 배너 대신 페이지 글자로 머리를 세운다. 픽셀 아이콘의 흰 블록은 밝은 바탕에서 보이도록 CSS 에서 다시 칠한다 */}
+        {/* 색 띠 배너 없이 페이지 글자로 머리를 세운다 */}
         <header className="pp-intro">
           <div className="pp-hero">
-            <PixelArt pattern={PROJECT_PIXELS[p.key]} cell={8} static className="pp-pixel" />
-            <div>
-              <span className="pp-org">{p.org}</span>
-              <h1 className="pp-title" tabIndex={-1} ref={titleRef}>
-                {p.title}
-              </h1>
-            </div>
+            <span className="pp-org">{p.org}</span>
+            <h1 className="pp-title" tabIndex={-1} ref={titleRef}>
+              {p.title}
+            </h1>
           </div>
           <p className="pp-catch">{p.catch}</p>
           <div className="pp-meta">
