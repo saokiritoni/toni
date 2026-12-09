@@ -566,7 +566,7 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
 .pd-sublist li{position:relative;padding-left:16px;font-size:15px;line-height:1.65;color:var(--text-body);margin-bottom:10px}
 .pd-sublist li::before{content:"";position:absolute;left:3px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 .pd-sublist li b{color:var(--text);font-weight:600}
-.pd-sublist code,.pd-p code,.ba-col code,.flow-step code,.pd-steps code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-300);padding:1px 5px;border-radius:var(--r-compact);color:var(--text)}
+.pd-sublist code,.pd-p code,.pp-num code,.ba-col code,.flow-step code,.pd-steps code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-300);padding:1px 5px;border-radius:var(--r-compact);color:var(--text)}
 /* 문제/해결: Part 안에서 상자를 한 겹 더 두지 않고 라벨 색으로만 구분한다.
    짧은 비교는 두 열, 긴 사례(.stack)는 위에서 아래로 한 열로 읽는다 */
 .pd-ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:32px;margin-top:4px}
@@ -609,6 +609,15 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
 .flow-step.miss strong{color:var(--accent)}
 .flow-step.key{background:color-mix(in srgb,var(--leaf) 10%,var(--surface-100))}
 .flow-step.key .flow-no{background:var(--leaf);color:#fff}
+.td-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+.td-head{margin-bottom:-12px}
+.td-arrow{position:absolute;left:50%;top:-22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font-size:13px;line-height:20px;color:var(--text-dim);white-space:nowrap}
+.td-arrow em{font-style:normal;font-size:12px;font-weight:600;color:var(--leaf)}
+.td-head{grid-row:1;align-self:end;font-size:12.5px;font-weight:700;color:var(--text-dim);word-break:keep-all}
+.td-grid .td-cell strong{margin-top:0}
+.td-grid .flow-step + .flow-step::before{content:none}
+.flow-step.wait{display:flex;flex-direction:column;justify-content:center;background:transparent;border:1.5px dashed var(--border-strong)}
+.flow-step.wait strong{color:var(--text-dim)}
 .flow-note{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--text-dim);word-break:keep-all}
 /* 되돌아가는 흐름: 단계 아래에 ㄷ자 선을 긋고, 왼쪽 끝에 위로 향하는 화살촉을 둔다 */
 .flow-loop{list-style:none;grid-row:2;grid-column:var(--loop-start) / var(--loop-end);position:relative;height:18px;margin:-12px 12% 26px;
@@ -706,6 +715,81 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
 /* 본문 안의 순서 있는 목록. 단계나 대조 순서처럼 차례가 의미 있는 나열에만 쓴다 */
 .pp-num{margin:0 0 16px;padding-left:1.5em;list-style:decimal;display:flex;flex-direction:column;gap:4px;color:var(--text-body);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
 .pp-num li::marker{color:var(--text-dim);font-variant-numeric:tabular-nums}
+.pp-examples{gap:14px}
+.pp-ex-name{display:block;font-weight:600;color:var(--text)}
+.pp-code{margin:8px 0 12px;padding:10px 14px;background:var(--surface-300);border-radius:var(--r-compact);font-family:var(--f-mono);font-size:14px;line-height:1.6;color:var(--text);white-space:pre;overflow-x:auto}
+.pp-examples .pp-code{margin:6px 0}
+.pp-question{margin:8px 0 20px;padding:18px 20px 16px;background:var(--surface-300);border-radius:var(--r-feat)}
+.pp-q-text{margin:0;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 6px;font-size:17px;line-height:1.6;color:var(--text);word-break:keep-all}
+.pp-q-part{display:inline-flex;flex-direction:column;gap:6px;min-width:0}
+.pp-q-seg{padding:2px 8px;border-radius:var(--r-compact);background:var(--bg);font-weight:600}
+.pp-q-tag{padding-left:8px;font-size:12.5px;line-height:1.4;color:var(--text-dim)}
+.pp-q-tag b{margin-right:4px;font-family:var(--f-mono);font-weight:600;color:var(--text)}
+.pp-q-rest{padding:2px 0}
+.cs-fig{margin:16px 0 8px}
+.cs-fig + .pp-metrics{margin-top:32px}
+.cs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cs-col{display:flex;flex-direction:column;gap:6px}
+.cs-cap{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--text-dim)}
+.cs-frame{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:var(--r-feat);background:var(--surface-300)}
+.cs-frame.narrow{max-width:360px}
+/* 말풍선 하나 16px, 간격 7px. 보이는 창은 5개 높이(108px), 긴 목록은 9개(200px)라 바닥까지 92px 내려간다 */
+.cs-view{height:108px;overflow:hidden}
+.cs-view.tall{height:136px}
+.cs-list{display:flex;flex-direction:column;gap:7px}
+.cs-list.scrolling,.cs-list.at-bottom{transform:translateY(-92px)}
+.cs-list.scrolling{animation:cs-scroll 4s ease-in-out infinite}
+.cs-b{position:relative;display:block;height:16px;border-radius:8px;background:var(--surface-100)}
+.cs-b.me{align-self:flex-end;background:var(--surface-500)}
+.cs-b.hot::after{content:"";position:absolute;inset:-3px;border:2px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:10px}
+.cs-list.scrolling .cs-b.hot::after{animation:cs-flash 4s linear infinite}
+.cs-list.plain .cs-b.hot::after{animation:cs-key .4s linear infinite}
+.cs-input{position:relative;display:block;height:26px;border-radius:13px;background:var(--surface-100);border:1px solid var(--border)}
+.cs-input.tall{height:44px}
+.cs-line{position:absolute;left:12px;height:6px;border-radius:3px;background:var(--border-strong);transform-origin:left center}
+.cs-line.one{top:11px;width:70%;animation:cs-type1 4s steps(5,jump-start) infinite}
+.cs-line.two{top:25px;width:40%;animation:cs-type2 4s steps(5,jump-start) infinite}
+.cs-tag{align-self:flex-start;padding:3px 9px;border-radius:var(--r-pill);font-size:12.5px;line-height:1.5;font-weight:600;word-break:keep-all}
+.cs-tag.miss{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.cs-tag.key{color:var(--leaf);background:color-mix(in srgb,var(--leaf) 12%,transparent)}
+/* 이전 기록 112px + 간격 10px 만큼 위에 숨겨 두고, 위로 스크롤하면 내려온다 */
+.cs-list.paging{gap:10px;transform:translateY(-122px);animation:cs-page 6s ease-in-out infinite}
+.cs-older,.cs-recent{box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px}
+.cs-older{height:112px;border:1.5px dashed var(--border-strong)}
+.cs-older-items{display:flex;flex-direction:column;gap:7px;animation:cs-load 6s linear infinite}
+.cs-recent{height:136px;border:1.5px solid var(--border-strong)}
+.cs-contain{padding:10px;border-radius:12px;border:1.5px dashed var(--leaf)}
+.cs-zone{font-size:12.5px;line-height:1.5;font-weight:600;color:var(--text-dim);word-break:keep-all}
+.cs-zone.key{color:var(--leaf)}
+.cs-zone code{font-family:var(--f-mono);font-size:.95em}
+@keyframes cs-scroll{0%,12%{transform:translateY(0);opacity:1}62%,86%{transform:translateY(-92px);opacity:1}94%{transform:translateY(-92px);opacity:0}95%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes cs-flash{0%,12%{opacity:0}14%,19%{opacity:1}21%,26%{opacity:0}28%,33%{opacity:1}35%,40%{opacity:0}42%,47%{opacity:1}49%,54%{opacity:0}56%,61%{opacity:1}63%,100%{opacity:0}}
+@keyframes cs-key{0%,45%{opacity:1}55%,100%{opacity:0}}
+@keyframes cs-type1{0%{transform:scaleX(0)}50%,100%{transform:scaleX(1)}}
+@keyframes cs-type2{0%,50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes cs-page{0%,25%{transform:translateY(-122px)}45%,85%{transform:translateY(0)}100%{transform:translateY(-122px)}}
+@keyframes cs-load{0%,50%{opacity:0}60%,100%{opacity:1}}
+.pp-metrics{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--text);border-bottom:1px solid var(--border)}
+.pp-metric{display:flex;flex-direction:column;gap:6px;padding:14px 18px 18px}
+.pp-metric:first-child{padding-left:0}
+.pp-metric + .pp-metric{border-left:1px solid var(--border)}
+.pp-metric-k{font-size:13px;font-weight:600;color:var(--text-dim)}
+.pp-metric-v{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font-family:var(--f-display);font-weight:700;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.pp-metric-v .was{font-size:18px;color:var(--text-dim)}
+.pp-metric-v .arrow{font-size:16px;color:var(--text-dim)}
+.pp-metric-v em{font-style:normal;font-size:30px;color:var(--leaf)}
+.pp-bars{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.pp-bars .bar{display:block;height:7px;border-radius:4px}
+.pp-bars .bar.was{background:var(--border-strong)}
+.pp-bars .bar.now{background:var(--leaf)}
+@media (max-width:640px){.pp-metrics{grid-template-columns:1fr}.pp-metric{padding:14px 0}.pp-metric + .pp-metric{border-left:0;border-top:1px solid var(--border)}}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pp-ts{margin:4px 0 16px;display:flex;flex-direction:column;gap:6px}
+.pp-ts-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px}
+.pp-ts dt{padding-top:4px;font-size:13px;font-weight:600;line-height:1.75;color:var(--text-dim)}
+.pp-ts dd{margin:0;min-width:0}
+.pp-ts dd > :last-child{margin-bottom:0}
+@media (max-width:640px){.pp-ts-row{grid-template-columns:1fr}.pp-ts dt{padding-top:0}}
 .pp-body .pd-work-item{margin-bottom:48px}
 .pp-body .pd-work-item:last-child{margin-bottom:0}
 .pp-body .pd-work-item h5,.pp-body .pd-steps strong{font-size:19px;line-height:1.4;margin-bottom:10px}
@@ -799,6 +883,7 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
   .hero-ornament::before,.hero-ornament::after{animation:none}
   .hero-stage .px,.px-in,.px-in::before,.px-in::after{transition:none;animation:none}
   .pa-px{transform:none;opacity:1;animation:none !important}
+  .cs-fig *,.cs-fig *::after{animation:none !important}
   .exp-timeline .is-now .ant-timeline-item-icon::after{animation:none;opacity:0}
   .wordmark .dot{animation:none}
   .site-header,.header-right .ant-btn,.project-modal .ant-modal-close{transition:none}

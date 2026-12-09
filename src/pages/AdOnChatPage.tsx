@@ -14,7 +14,7 @@ const TOC = ADONCHAT_GROUPS.map((g) => ({
 }))
 const CASE_IDS = TOC.flatMap((g) => g.items.map((it) => it.id))
 /** 예전 Backend 사례 주소(감사 이력, 운영자 강등, 인증정보 중복 등록). 세 사례를 합친 데이터 정합성과 감사 이력 사례로 옮긴다 */
-const LEGACY_IDS: Record<string, string> = { 'be-1': 'be-data', 'be-s1': 'be-data', 'be-s2': 'be-data' }
+const LEGACY_IDS: Record<string, string> = { 'ai-2': 'ai-1', 'be-1': 'be-data', 'be-s1': 'be-data', 'be-s2': 'be-data' }
 
 /**
  * 목차에서 지금 읽는 사례를 표시한다. 화면 위쪽 1/3 선을 지난 마지막 사례가 지금 읽는 사례이고,
