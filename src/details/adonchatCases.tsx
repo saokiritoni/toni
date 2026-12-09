@@ -242,7 +242,19 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
         title: '행 락 없는 DynamoDB에서 로그인 세션의 동시 요청 막기',
         content: (
           <>
-            <p className="pd-p">로그인 세션과 로그인 실패 카운터는 시간이 지나면 만료되는 데이터라 DynamoDB에 저장했습니다. DynamoDB에는 행 락(lock)이 없어서 같은 세션을 동시에 바꾸는 요청과 만료된 데이터를 다루는 방식을 직접 정해야 했습니다.</p>
+            <h4 className="pp-case-sub">DynamoDB를 선택한 이유</h4>
+            <p className="pd-p">로그인 세션과 로그인 실패 카운터는 시간이 지나면 만료되는 데이터입니다. 이런 데이터의 저장소로 흔히 쓰는 Redis와 DynamoDB를 비교했습니다.</p>
+            <table className="pd-table cols3">
+              <thead>
+                <tr><th scope="col">기준</th><th scope="col">Redis</th><th scope="col">DynamoDB</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>서버 관리</td><td>노드를 늘 띄워 두고 관리해요</td><td>없어요</td></tr>
+                <tr><td>비용</td><td>요청이 적어도 노드 비용이 고정으로 나가요</td><td>쓴 만큼만 내요</td></tr>
+                <tr><td>응답 속도</td><td>메모리에서 읽어 더 빨라요</td><td>Redis보다 느려요</td></tr>
+              </tbody>
+            </table>
+            <p className="pd-p">팀에 따로 DevOps 조직이 없어 개발자가 관리할 인프라를 줄여야 했고, AdOnChat은 B2B 서비스라 응답 지연을 조금 줄이는 것보다 인프라 비용을 줄이는 쪽이 우선이었습니다. 그래서 DynamoDB에 저장하고, 만료된 항목은 TTL로 지우게 했습니다. 대신 DynamoDB에는 행 락(lock)이 없어서, 같은 세션을 동시에 바꾸는 요청과 만료된 데이터를 다루는 방식을 직접 정해야 했습니다.</p>
 
             <h4 className="pp-case-sub">동시 갱신을 탈취로 오인하는 문제</h4>
             <Trouble
