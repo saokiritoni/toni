@@ -1,21 +1,19 @@
 import { ArrowDownOutlined, MailOutlined } from '@ant-design/icons'
 import { Button } from 'antd'
-import { EMAIL, NAME_EN, NAME_HANJA, NAME_KO } from '../data/profile'
+import { EMAIL, NAME_KO } from '../data/profile'
 
-/** 첫 화면. 장식 없이 큰 제목, 이름, 두 버튼만 둔다 */
+/** 첫 화면. 장식 없이 인사 한 줄, 큰 제목, 두 버튼만 둔다 */
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container-inner">
         <p className="hero-name" data-reveal>
-          <span className="hero-name-ko">{NAME_KO}</span>
-          <span className="hero-name-en">{NAME_EN}</span>
-          <span className="hero-hanja">{NAME_HANJA}</span>
+          안녕하세요, <strong>{NAME_KO}</strong>입니다
         </p>
         <h1 className="hero-title" id="hero-title" data-reveal>
-          문제를 이해하고
+          코드 너머,
           <br />
-          <em>더 나은 구조</em>를 만듭니다
+          <em>프로덕트</em>를 함께 완성합니다
         </h1>
         <div className="hero-ctas" data-reveal>
           <Button className="hero-cta" type="primary" size="large" href="#projects" icon={<ArrowDownOutlined />} iconPlacement="end">

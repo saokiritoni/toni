@@ -4,11 +4,8 @@ export const EMAIL = 'leesoeun2746@naver.com'
 export const GITHUB_URL = 'https://github.com/saokiritoni'
 export const BLOG_URL = 'https://kiritoni.tistory.com/'
 
-// 히어로 이름 줄. 한글 이름을 가장 크게, 영문 이름과 한자 이름을 차례로 작게 둔다
+// 히어로 인사 줄("안녕하세요, 이소은입니다")에 쓰는 이름
 export const NAME_KO = '이소은'
-export const NAME_EN = 'Soeun Lee'
-// 히어로 이름 줄 옆 한자 이름. Pretendard 에는 한자가 없어 운영체제의 기본 한글 글꼴로 그려진다
-export const NAME_HANJA = '李炤垠'
 
 export const NAV_SECTIONS = [
   { id: 'about', label: 'About' },

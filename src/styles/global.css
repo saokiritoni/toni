@@ -130,10 +130,8 @@ html.js-ready [data-reveal]{animation:none}                    /* JS 살아있�
 /* ============================= HERO ============================= */
 /* 장식 없이 이름, 큰 제목, 버튼 두 개만 왼쪽 정렬로 둔다 */
 .hero{padding:176px 0 112px}
-.hero-name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5em;font-size:17px;margin-bottom:20px}
-.hero-name-ko{font-weight:700;color:var(--text)}
-.hero-name-en{font-weight:500;color:var(--text-dim)}
-.hero-hanja{font-size:.82em;letter-spacing:.06em;color:var(--text-dim)}
+.hero-name{font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--text-body);margin-bottom:18px}
+.hero-name strong{font-weight:700;color:var(--text)}
 .hero-title{
   font-family:var(--f-display);font-weight:700;letter-spacing:-.04em;line-height:1.22;
   font-size:clamp(36px,5.4vw,60px);margin:0;word-break:keep-all;
