@@ -1,3 +1,4 @@
+import { ExportOutlined } from '@ant-design/icons'
 import { Timeline } from 'antd'
 import { EXPERIENCE } from '../data/profile'
 
@@ -7,7 +8,7 @@ export default function Experience() {
       <div className="container-inner">
         <div className="section-head" data-reveal>
           <h2 className="section-title" id="exp-title">
-            Experience
+            경험
           </h2>
         </div>
         <div data-reveal>
@@ -19,7 +20,15 @@ export default function Experience() {
               content: (
                 <div className="tl-item">
                   <div className="tl-period">{item.period}</div>
-                  <div className="tl-company">{item.company}</div>
+                  <div className="tl-company">
+                    {item.url ? (
+                      <a className="tl-link" href={item.url} target="_blank" rel="noopener">
+                        {item.company} <ExportOutlined className="tl-link-icon" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      item.company
+                    )}
+                  </div>
                   <div className="tl-role">{item.role}</div>
                 </div>
               ),

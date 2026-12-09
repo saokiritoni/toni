@@ -2,7 +2,7 @@ import { BLOG_URL, EMAIL, GITHUB_URL } from '../data/profile'
 
 const LINKS = [
   { label: 'GitHub', href: GITHUB_URL },
-  { label: 'Blog', href: BLOG_URL },
+  { label: '블로그', href: BLOG_URL },
 ]
 
 export default function Footer() {

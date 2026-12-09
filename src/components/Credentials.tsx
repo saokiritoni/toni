@@ -28,12 +28,12 @@ export default function Credentials() {
       <div className="container-inner">
         <div className="section-head" data-reveal>
           <h2 className="section-title" id="cred-title">
-            Awards &amp; Licenses
+            수상 및 자격증
           </h2>
         </div>
         <div className="creds-grid">
-          <CredList title="수상 (Awards)" items={AWARDS} />
-          <CredList title="자격증 (Licenses)" items={LICENSES} />
+          <CredList title="수상" items={AWARDS} />
+          <CredList title="자격증" items={LICENSES} />
         </div>
       </div>
     </section>

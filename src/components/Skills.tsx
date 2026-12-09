@@ -8,7 +8,7 @@ export default function Skills() {
       <div className="container-inner">
         <div className="section-head" data-reveal>
           <h2 className="section-title" id="skills-title">
-            Skills
+            기술
           </h2>
         </div>
         <dl className="skills-rows" data-reveal>

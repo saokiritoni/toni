@@ -92,7 +92,7 @@ export default function Projects({ onOpen }: { onOpen: OpenHandler }) {
       <div className="container-inner">
         <div className="section-head" data-reveal>
           <h2 className="section-title" id="projects-title">
-            Projects
+            프로젝트
           </h2>
         </div>
         <p className="projects-label" data-reveal>대표 프로젝트</p>

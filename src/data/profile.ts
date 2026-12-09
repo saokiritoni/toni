@@ -8,10 +8,11 @@ export const BLOG_URL = 'https://kiritoni.tistory.com/'
 export const NAME_KO = '이소은'
 
 export const NAV_SECTIONS = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: '소개' },
+  { id: 'projects', label: '프로젝트' },
+  { id: 'skills', label: '기술' },
+  { id: 'experience', label: '경험' },
+  { id: 'credentials', label: '수상 및 자격증' },
 ] as const
 
 export type SkillGroup = { title: string; items: { name: string }[] }
@@ -38,22 +39,28 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ]
 
-export type TimelineItem = { period: string; company: string; role: string }
+/** url 이 있으면 회사(단체) 이름이 그 사이트로 가는 링크가 된다 */
+export type TimelineItem = { period: string; company: string; role: string; url?: string }
+
+const NHNAD_URL = 'https://www.nhnad.com/'
 
 export const EXPERIENCE: TimelineItem[] = [
   {
     period: '2026.08 – 현재',
     company: 'NHN AD',
+    url: NHNAD_URL,
     role: '개발자 / 사원',
   },
   {
     period: '2026.02 – 2026.08',
     company: 'NHN AD',
+    url: NHNAD_URL,
     role: '개발자 / 인턴',
   },
   {
     period: '2025.09 – 2026.06',
     company: 'Google Developer Group on Campus Dongguk University',
+    url: 'https://gdgoc-dgu.com/',
     role: 'Server/Cloud Core Member',
   },
   {
@@ -87,5 +94,4 @@ export const LICENSES: Credential[] = [
   { year: '2026', strong: 'AWS', rest: ' Certified Developer – Associate' },
   { year: '2026', strong: '리눅스마스터', rest: ' 2급' },
   { year: '2025', strong: 'SQLD', rest: ' / SQL 개발자' },
-  { year: '외국어', strong: 'TOEIC Speaking', rest: ' IH' },
 ]

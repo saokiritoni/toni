@@ -3,7 +3,7 @@ import { RoleChips, TechChips } from '../components/Chips'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FEATURED } from '../data/projects'
 import { ADONCHAT_GROUPS } from '../details/adonchatCases'
-import { prefersReducedMotion } from '../hooks/useReducedMotion'
+import { scrollToElement } from '../lib/scroll'
 
 /** 목차 항목. 묶음마다 사례 제목을 올린다 */
 const TOC = ADONCHAT_GROUPS.map((g) => ({
@@ -14,31 +14,6 @@ const TOC = ADONCHAT_GROUPS.map((g) => ({
 const CASE_IDS = TOC.flatMap((g) => g.items.map((it) => it.id))
 /** 예전 Backend 사례 주소(감사 이력, 운영자 강등, 인증정보 중복 등록). 세 사례를 합친 데이터 정합성과 감사 이력 사례로 옮긴다 */
 const LEGACY_IDS: Record<string, string> = { 'ai-2': 'ai-1', 'be-1': 'be-data', 'be-s1': 'be-data', 'be-s2': 'be-data' }
-
-/** 목차 이동에 걸리는 시간. 브라우저 기본 smooth 스크롤은 거리가 멀수록 오래 걸려서, 거리와 상관없이 이 시간 안에 도착하게 한다 */
-const JUMP_MS = 350
-let jumpFrame = 0
-
-/** 사례 머리가 고정 헤더 아래(scroll-margin-top)에 오도록 짧게 스크롤한다. 모션 감소 설정에서는 바로 옮긴다 */
-function scrollToCase(el: HTMLElement) {
-  const from = window.scrollY
-  const max = document.documentElement.scrollHeight - window.innerHeight
-  const to = Math.min(max, Math.max(0, from + el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop)))
-  cancelAnimationFrame(jumpFrame)
-  if (prefersReducedMotion()) {
-    window.scrollTo({ top: to, behavior: 'instant' })
-    return
-  }
-  const start = performance.now()
-  const step = (now: number) => {
-    const t = Math.min(1, (now - start) / JUMP_MS)
-    const eased = 1 - Math.pow(1 - t, 3)
-    // html 의 scroll-behavior:smooth 가 매 프레임 이동을 다시 늦추지 않도록 instant 로 옮긴다
-    window.scrollTo({ top: from + (to - from) * eased, behavior: 'instant' })
-    if (t < 1) jumpFrame = requestAnimationFrame(step)
-  }
-  jumpFrame = requestAnimationFrame(step)
-}
 
 /**
  * 목차에서 지금 읽는 사례를 표시한다. 화면 위쪽 1/3 선을 지난 마지막 사례가 지금 읽는 사례이고,
@@ -85,7 +60,7 @@ function useCurrentCase() {
     target.current = id
     setCurrent(id)
     window.history.replaceState(window.history.state, '', `#${id}`)
-    scrollToCase(el)
+    scrollToElement(el, parseFloat(getComputedStyle(el).scrollMarginTop))
     // 키보드로 이동한 사람이 이어서 Tab 을 누르면 그 사례 안에서 계속하도록 초점도 옮긴다
     el.focus({ preventScroll: true })
     // 이미 그 자리에 있어서 스크롤이 일어나지 않으면 바로 풀어 준다
