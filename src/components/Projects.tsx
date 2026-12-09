@@ -105,9 +105,7 @@ export default function Projects({ onOpen }: { onOpen: OpenHandler }) {
         <p className="projects-label" data-reveal>대표 프로젝트</p>
         <FeaturedCard onOpen={onOpen} />
         <div className="others" data-reveal>
-          <h3 className="projects-label">
-            그 밖의 프로젝트 <span className="projects-count">{OTHER_PROJECTS.length}</span>
-          </h3>
+          <h3 className="projects-label">그 밖의 프로젝트</h3>
           <ul className="others-list">
             {OTHER_PROJECTS.map((p) => (
               <OtherRow key={p.key} project={p} onOpen={onOpen} />

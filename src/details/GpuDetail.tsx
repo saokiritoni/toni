@@ -15,7 +15,7 @@ export default function GpuDetail() {
 
       <div className="pd-block">
         <h4>개요</h4>
-        <p className="pd-p">2025년 3월부터 GPU 서버 관리자로 서버 15대와 GPU 81개 이상을 운영하며 직접 겪은 반복 업무를 자동화한, Kubernetes 기반 GPU 자원 관리 시스템입니다. 연구자의 데이터를 다루는 서버라 명령어 하나의 실수도 큰 부담이었습니다.</p>
+        <p className="pd-p">2025년 3월부터 GPU 서버 관리자로 일하며 반복하던 업무를 자동화하려고 만든 Kubernetes 기반 시스템입니다. 연구자의 데이터를 다루는 서버라 명령어 하나의 실수도 큰 부담이었습니다.</p>
       </div>
 
       <div className="pd-block">
@@ -58,17 +58,18 @@ export default function GpuDetail() {
                   <div className="pd-ba stages">
                     <div className="ba-col before"><span className="ba-label">Before</span><p>Google Sheet의 신청 정보를 보고 SSH로 서버에 접속해 컨테이너 생성과 권한 부여를 직접 수행했습니다. 실수를 막으려고 명령어를 여러 번 확인해야 했고, Sheet와 실제 서버 상태가 어긋나기도 했습니다.</p></div>
                     <div className="ba-col problem"><span className="ba-label">1단계 / Script</span><p>Docker 생성, 권한 부여 같은 반복 명령을 Script로 묶어 직접 입력을 줄였습니다. 다만 사람이 신청 정보를 보고 인자를 넘기는 이상, 잘못된 인자를 넘길 가능성은 그대로 남았습니다.</p></div>
-                    <div className="ba-col after"><span className="ba-label">2단계 / Web UI</span><p>신청 정보를 입력으로 받아 Linux 계정 생성, UID/GID 발급, Kubernetes 자원 생성과 할당, 만료 자원 탐지와 회수까지 이어지게 했습니다. 신청 1건을 처리해 사용자에게 완료 안내를 보내기까지 약 30분 걸리던 시간이 5분 안으로 줄었습니다.</p></div>
+                    <div className="ba-col after"><span className="ba-label">2단계 / Web UI</span><p>신청서에 입력한 정보가 그대로 계정 생성과 자원 할당의 입력이 되게 해, 사람이 신청 정보를 보고 인자를 옮겨 넘기는 단계를 없앴습니다. 신청 1건을 처리해 사용자에게 완료 안내를 보내기까지 약 30분 걸리던 시간이 5분 안으로 줄었습니다.</p></div>
                   </div>
                 </>
               ),
             },
             {
-              title: 'Slack Rate Limit과 작업 분리',
+              title: '알림 전송과 자원 정리 분리',
               content: (
                 <>
                   <p className="pd-p">Slack 알림 실패가 자원 정리를 중단시키지 않도록 두 작업을 분리했습니다.</p>
-                  <p className="pd-p">기존에는 만료 계정과 컨테이너를 정리하는 중에 알림이 몰려 Slack Rate Limit(429)이 나면 정리 작업까지 멈췄습니다. 정리 작업은 알림을 Redis 큐에 넣고 계속 진행하며, 별도 Consumer가 알림을 보내도록 바꿨습니다.</p>
+                  <p className="pd-p">만료 계정과 컨테이너를 정리하는 중에 알림이 몰려 Slack Rate Limit(429)에 걸리면 정리 작업까지 멈췄습니다. 정리가 멈추면 만료된 계정과 컨테이너가 회수되지 않고 그대로 남습니다.</p>
+                  <p className="pd-p">정리와 알림 전송이 한 흐름에 묶여 있어, 알림 전송 실패가 곧 정리 작업의 실패가 됐기 때문입니다. 그래서 정리 작업은 알림을 Redis 큐에 넣고 다음 정리를 이어 가고, 별도 Consumer가 큐에서 알림을 꺼내 보내도록 바꿨습니다.</p>
                   <p className="pd-p">알림은 DB 변경이 커밋된 뒤에만 큐에 넣어(<code>AFTER_COMMIT</code>), 롤백된 작업의 완료 알림이 나가지 않게 했습니다.</p>
                   <Typography.Link className="pd-link" href="https://kiritoni.tistory.com/52" target="_blank" rel="noopener">관련 글: Slack Rate Limit을 Redis 메시지 큐로 해결하기 <ExportOutlined /></Typography.Link>
                 </>

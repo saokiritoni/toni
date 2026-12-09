@@ -310,7 +310,6 @@ main > section:nth-of-type(even){background:var(--bg-alt)}
 /* 라벨에서 내용까지의 보이는 간격을 두 묶음 모두 24px 로 맞춘다. 목록 줄은 hover 면 때문에 안쪽 여백(20px, 좁은 화면 18px)이 있어 그만큼 라벨 간격을 줄인다 */
 .projects-label{font-family:var(--f-body);font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text-dim);margin:0 0 24px}
 .others .projects-label{margin-bottom:4px}
-.projects-count{margin-left:4px;color:var(--text)}
 .others{margin-top:72px}
 /* 그 밖의 프로젝트: 상자와 구분선 없이 간격으로 나눈 목록. 줄 안쪽 여백만큼 바깥으로 넓혀 글자 시작선을 대표 카드와 맞춘다 */
 .others-list{list-style:none;margin:0 -20px;padding:0;display:flex;flex-direction:column;gap:4px}

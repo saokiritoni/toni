@@ -47,7 +47,7 @@ export const EXPERIENCE: TimelineItem[] = [
   {
     period: '2026.08 – 현재',
     company: 'NHN AD',
-    role: '개발자 / 매니저',
+    role: '개발자 / 사원',
   },
   {
     period: '2026.02 – 2026.08',

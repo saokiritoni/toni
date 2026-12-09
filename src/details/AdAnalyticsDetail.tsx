@@ -14,7 +14,7 @@ export default function AdAnalyticsDetail() {
 
       <div className="pd-block">
         <h4>개요</h4>
-        <p className="pd-p">자연어로 광고 성과를 조회하고 분석하는 AI 서비스를 2주 동안 설계하고 개발했습니다. 매체마다 대시보드를 조작하고 엑셀로 다시 정리해야 하던 마케터의 반복 업무를 줄이기 위한 서비스입니다.</p>
+        <p className="pd-p">마케터는 매체마다 대시보드를 조작하고 그 결과를 엑셀로 다시 정리해야 했습니다. 이 반복 업무를 줄이려고 광고 데이터 수집부터 자연어 조회와 주간 리포트 생성까지 설계하고 개발했습니다.</p>
       </div>
 
       <div className="pd-block">
@@ -38,22 +38,22 @@ export default function AdAnalyticsDetail() {
             {
               label: '데이터 수집: 매일 03:00',
               steps: [
-                { title: 'EventBridge Scheduler', sub: '매체마다 일정을 따로 둠' },
-                { title: 'SQS', sub: '매체별 메시지 1건' },
-                { title: 'Lambda', sub: 'Google Ads / Kakao Moment API 호출' },
-                { title: 'S3', sub: 'Parquet로 저장' },
-                { title: 'Glue', sub: '파티션 등록, Athena로 조회 가능' },
+                { actor: 'EventBridge Scheduler', title: '수집 일정 실행', sub: '매체마다 일정을 따로 둬요' },
+                { actor: 'SQS', title: '수집 요청 전달', sub: '매체마다 메시지 1건' },
+                { actor: 'Lambda', title: '광고 성과 수집', sub: 'Google Ads, Kakao Moment API를 호출해요' },
+                { actor: 'S3', title: 'Parquet 저장' },
+                { actor: 'Glue', title: '파티션 등록', sub: 'Athena로 조회할 수 있게 돼요' },
               ],
-              note: '매체마다 메시지를 따로 보내기 때문에, 한 매체의 수집이 실패해도 다른 매체의 수집은 그대로 진행됩니다.',
+              note: '매체마다 메시지를 따로 보내서, 한 매체의 수집이 실패해도 다른 매체의 수집은 그대로 진행돼요.',
             },
             {
               label: '자연어 조회',
               steps: [
-                { title: '사용자 질문', sub: '채팅 화면' },
-                { title: 'Spring Boot', sub: '질문과 조회 도구를 Bedrock에 전달' },
-                { title: 'Bedrock (Claude)', sub: '질문을 해석해 SQL을 만들고 조회 도구 호출', tone: 'key' },
-                { title: 'Athena', sub: 'S3의 광고 데이터 조회' },
-                { title: 'SSE', sub: '조회 결과로 만든 답변을 스트리밍' },
+                { actor: '사용자', title: '질문 입력', sub: '채팅 화면' },
+                { actor: 'Spring Boot', title: 'Bedrock 호출', sub: '질문과 조회 도구를 함께 넘겨요' },
+                { actor: 'Bedrock (Claude)', title: 'SQL 생성', sub: '질문을 해석해 조회 도구를 호출해요', tone: 'key' },
+                { actor: 'Athena', title: '광고 데이터 조회', sub: 'S3에 저장한 데이터를 읽어요' },
+                { actor: 'Spring Boot', title: '답변 스트리밍', sub: '조회 결과로 만든 답변을 SSE로 보내요' },
               ],
             },
           ]}
@@ -66,18 +66,21 @@ export default function AdAnalyticsDetail() {
           allOpen
           parts={[
             {
-              title: '조회 반복 제한과 캐싱',
+              title: '조회 반복 횟수 제한',
               content: (
-                <ul className="pd-sublist">
-                  <li>한 번의 조회로 답하기 어려운 질문은 앞선 결과를 바탕으로 추가 조회하게 했습니다. 반복이 길어지면 호출 비용이 늘어나므로 조회 반복은 최대 5회로 제한했습니다.</li>
-                  <li>대시보드 결과는 Redis에 1시간 캐시해, 같은 조회가 다시 들어오면 Athena를 거치지 않고 캐시된 결과를 돌려줍니다.</li>
-                </ul>
+                <p className="pd-p">한 번의 조회로 답하기 어려운 질문은 앞선 조회 결과를 보고 다시 조회하게 했습니다. 다시 조회할 때마다 Bedrock 호출도 한 번씩 늘어나므로, 횟수에 제한이 없으면 질문 하나에 드는 비용을 예상할 수 없습니다. 그래서 조회 반복을 최대 5회로 제한했습니다.</p>
+              ),
+            },
+            {
+              title: '대시보드 조회 결과 캐싱',
+              content: (
+                <p className="pd-p">Athena는 조회할 때마다 S3의 데이터를 읽고, 읽은 데이터 양만큼 비용이 듭니다. 대시보드 결과를 Redis에 1시간 캐시해, 같은 조회가 다시 들어오면 Athena를 거치지 않고 캐시한 결과를 반환하게 했습니다.</p>
               ),
             },
             {
               title: '데이터 특성에 따른 S3 보관 정책',
               content: (
-                <p className="pd-p">Excel 다운로드 파일, Athena 조회 결과, 주간 리포트는 다시 쓰는 빈도와 필요한 보관 기간이 달랐습니다. Excel은 1일, Athena 결과는 7일 뒤 삭제하고, 오래 보관해야 하는 리포트는 Standard → IA → Glacier IR로 옮기도록 수명 주기 규칙을 구성했습니다.</p>
+                <p className="pd-p">S3에 저장하는 파일마다 보관 기간을 다르게 정했습니다. Excel 다운로드 파일, Athena 조회 결과, 주간 리포트는 다시 쓰는 빈도와 필요한 보관 기간이 달랐기 때문입니다. Excel은 1일, Athena 결과는 7일 뒤 삭제하고, 오래 보관해야 하는 리포트는 Standard → IA → Glacier IR로 옮기도록 수명 주기 규칙을 구성했습니다.</p>
               ),
             },
           ]}
