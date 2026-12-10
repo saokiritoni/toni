@@ -266,15 +266,11 @@ main > .section{border-top:1px solid var(--border)}
 .cred-list .name strong{font-weight:600}
 
 /* ============================= FOOTER ============================= */
-.site-footer{border-top:1px solid var(--border);padding:40px 0}
-.footer-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.footer-wordmark{font-size:var(--fs-body)}
-.footer-brand{display:flex;align-items:center;gap:18px}
-.footer-meta{margin-top:8px;font-size:var(--fs-caption);color:var(--text-dim);line-height:1.7}
-.footer-mail{transition:color var(--m-fast) var(--ease)}
-.footer-mail:hover{color:var(--text)}
+.site-footer{border-top:1px solid var(--border);padding:28px 0}
+.footer-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+.footer-copy{margin:0;font-size:var(--fs-caption);color:var(--text-dim)}
 /* 외부 링크는 배경 없는 글자와 ↗ 로 둔다 */
-.footer-links{display:flex;gap:22px;font-size:var(--fs-small);font-weight:500}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:var(--fs-small);font-weight:500}
 .footer-links a{color:var(--text-dim);transition:color var(--m-fast) var(--ease)}
 .footer-links a:hover{color:var(--text)}
 
@@ -721,7 +717,7 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
   .feat-cta{width:44px;height:44px}
   .orow-title{font-size:var(--fs-h5)}
   .br-wide{display:none}
-  .footer-row{flex-direction:column;align-items:flex-start}
+  .footer-row{flex-direction:column-reverse;align-items:flex-start}
   /* modal → 풀스크린 시트 */
   .project-modal .ant-modal{max-width:100vw;margin:0;padding:0;top:0}
   .project-modal .ant-modal-wrap-centered .ant-modal{top:0}
