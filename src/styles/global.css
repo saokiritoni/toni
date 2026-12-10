@@ -656,6 +656,10 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
 .pp-ts dt{padding-top:4px;font-size:var(--fs-caption);font-weight:600;line-height:1.75;color:var(--text-dim)}
 .pp-ts dd{margin:0;min-width:0}
 .pp-ts dd > :last-child{margin-bottom:0}
+/* 본문 주장의 공식 문서 출처. 본문보다 눈에 띄지 않게 보조 글자로 둔다 */
+.pp-source{margin:6px 0 0;font-size:var(--fs-caption);line-height:1.6;color:var(--text-dim);word-break:keep-all}
+.pp-source a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--border-strong)}
+.pp-source a:hover{color:var(--text)}
 @media (max-width:640px){.pp-ts-row{grid-template-columns:1fr}.pp-ts dt{padding-top:0}}
 .pp-body .pd-work-item{margin-bottom:48px}
 .pp-body .pd-work-item:last-child{margin-bottom:0}

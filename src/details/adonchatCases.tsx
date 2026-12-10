@@ -79,7 +79,7 @@ function Limits({ items }: { items: ReactNode[] }) {
 export const ADONCHAT_SUMMARY: { label: string; target: string; text: string }[] = [
   { label: 'AI Agent', target: 'ai-1', text: '질문이 답변이 되기까지를 쿼리 생성, 결과 해석, 승인 뒤 실행으로 나눠 단계마다 LLM에 맡기면 흔들리는 부분을 코드로 옮겼습니다. 쿼리는 LLM이 쓴 조회 스펙으로 코드가 만들고, 0건 결과에도 조회 범위는 LLM에 맡기지 않고, 승인한 요청은 ID로만 실행합니다.' },
   { label: '운영 알림', target: 'be-ops', text: '앱이 멈추면 알림도 함께 멈추는 구조였습니다. 작업이 끝날 때마다 하트비트를 보내게 하고, 메모리 부족 종료 이벤트와 Full GC를 알람으로 잡았습니다.' },
-  { label: '로그인 세션', target: 'be-session', text: '관리할 서버와 고정 비용을 줄이려 DynamoDB를 골랐고, 행 락 대신 조건부 쓰기로 동시 갱신 가운데 하나만 성공하게 했습니다.' },
+  { label: '로그인 세션', target: 'be-session', text: '관리할 서버와 고정 비용을 줄이려 DynamoDB를 골랐습니다. 동시 갱신은 조건부 쓰기로 하나만 성공하게 하고, TTL 삭제 지연은 읽을 때 차단 종료 시각을 비교해 막았습니다.' },
   { label: '데이터 정합성', target: 'be-data', text: '중복 등록은 DB 제약에 맡기고, 마지막 운영자 강등은 락을 건 뒤 인원을 다시 세게 했습니다. 감사 이력은 업무 변경과 같은 트랜잭션에 Outbox로 저장하고 커밋 뒤에 반영합니다.' },
   { label: '채팅 화면', target: 'fe-1', text: '같은 목록을 20번 다시 그리던 렌더링과 한 번에 받던 전체 기록을 줄여, 최신 메시지가 보이기까지 약 3.6초 걸리던 진입을 약 0.2초로 줄였습니다.' },
 ]
@@ -252,7 +252,7 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
       },
       {
         id: 'be-session',
-        title: '행 락 없는 DynamoDB에서 로그인 세션의 동시 요청 막기',
+        title: '로그인 세션의 동시 갱신 경합과 TTL 삭제 지연 막기',
         content: (
           <>
             <h4 className="pp-case-sub">DynamoDB를 선택한 이유</h4>
@@ -265,13 +265,14 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
                 <tr><td>서버 관리</td><td>노드를 늘 띄워 두고 관리해요</td><td>없어요</td></tr>
                 <tr><td>비용</td><td>요청이 적어도 노드 비용이 고정으로 나가요</td><td>사용한 만큼만 내요</td></tr>
                 <tr><td>응답 속도</td><td>메모리에서 읽어 더 빨라요</td><td>Redis보다 느려요</td></tr>
+                <tr><td>만료 처리</td><td>만료 시각이 지나면 바로 없는 키로 처리해요</td><td>만료 뒤 지워질 때까지 read, write 대상이에요</td></tr>
               </tbody>
             </table>
-            <p className="pd-p">팀에 따로 DevOps 조직이 없어 개발자가 관리할 인프라를 줄여야 했고, AdOnChat은 B2B 서비스라 응답 지연을 조금 줄이는 것보다 인프라 비용을 줄이는 쪽이 우선이었습니다. 그래서 DynamoDB에 저장하고, 만료된 항목은 TTL로 지우게 했습니다. 대신 DynamoDB에는 행 락(lock)이 없어서, 같은 세션을 동시에 바꾸는 요청과 만료된 데이터를 다루는 방식을 직접 정해야 했습니다.</p>
+            <p className="pd-p">만료로 유효 기간이 정해지는 데이터만 보면 Redis가 더 잘 맞습니다. 만료 시각이 지나면 바로 없는 데이터가 되므로, 애플리케이션이 시각을 따로 비교하지 않아도 됩니다. 그럼에도 DynamoDB를 고른 것은 팀에 따로 DevOps 조직이 없어 개발자가 관리할 인프라를 줄여야 했고, AdOnChat은 B2B 서비스라 응답 지연을 조금 줄이는 것보다 인프라 비용을 줄이는 쪽이 우선이었기 때문입니다. 응답 속도와 만료 처리의 정확함을 내주는 대신 관리할 서버와 고정 비용을 줄였고, 만료된 항목은 TTL로 지우게 했습니다. 이 선택 뒤에 두 가지 문제를 풀어야 했습니다. 하나는 같은 세션을 동시에 바꾸는 요청의 경합으로, Redis를 골랐어도 행 락(lock)이 없어 똑같이 생기는 문제입니다. 다른 하나는 TTL 삭제가 늦게 일어나는 문제로, DynamoDB를 고르며 받아들인 비용입니다.</p>
 
             <h4 className="pp-case-sub">동시 갱신을 탈취로 오인하는 문제</h4>
             <Trouble
-              problem={<p className="pd-p">refresh 토큰은 쓸 때마다 새 토큰으로 바뀌고, 백엔드는 이미 바뀐 토큰이 다시 오면 탈취로 보고 세션을 폐기합니다. 그런데 같은 토큰으로 갱신 요청 두 개가 동시에 들어오면 정상 사용자의 세션이 폐기될 수 있었습니다. 사용자 입장에서는 아무 잘못 없이 갑자기 로그아웃되는 셈입니다.</p>}
+              problem={<p className="pd-p">refresh 토큰은 쓸 때마다 새 토큰으로 바뀌고, 백엔드는 이미 바뀐 토큰이 다시 오면 탈취로 보고 세션을 폐기합니다. 그런데 access 토큰이 만료된 순간 여러 탭이나 한 화면의 여러 API 요청이 각자 갱신을 시도하면, 같은 토큰으로 갱신 요청이 동시에 들어올 수 있습니다. 이때 정상 사용자의 세션이 폐기될 수 있었습니다. 사용자 입장에서는 아무 잘못 없이 갑자기 로그아웃되는 셈입니다.</p>}
               cause={<p className="pd-p">저장된 토큰을 확인하는 동작과 바꾸는 동작이 따로 실행됐습니다. 두 요청이 모두 확인을 통과한 뒤 각자 새 토큰을 발급했습니다.</p>}
               fix={<p className="pd-p">두 동작을 DynamoDB의 쓰기 한 번으로 합쳤습니다. <strong>저장된 토큰 ID(jti)가 요청 토큰의 jti와 같을 때만 새 jti로 바꾸는 조건부 쓰기를 써서 동시에 온 요청 가운데 하나만 갱신에 성공하게 했습니다.</strong> 늦게 도착한 요청은 토큰 재사용이 아니라 동시 갱신 경합이므로, 세션을 지우거나 감사 이력을 남기지 않고 세션 만료로 응답합니다.</p>}
             />
@@ -303,16 +304,19 @@ export const ADONCHAT_GROUPS: CaseGroup[] = [
             />
 
             <h4 className="pp-case-sub">TTL을 100% 믿을 수 있을까?</h4>
-            <p className="pd-p">무차별 대입 공격을 늦추기 위해 같은 IP에서 60초 안에 로그인이 5번 실패하면 그 IP를 10분 동안 막습니다. 카운터 값을 읽어 차단 여부를 판정한 뒤 DynamoDB의 원자적 증가(<code>ADD</code>)로 실패 횟수를 늘리게 했습니다.</p>
+            <p className="pd-p">무차별 대입 공격(brute force)을 늦추기 위해 같은 IP에서 60초 안에 로그인이 5번 실패하면 그 IP를 10분 동안 막습니다. 카운터 값을 읽어 차단 여부를 판정한 뒤 DynamoDB의 원자적 증가(<code>ADD</code>)로 실패 횟수를 늘리게 했습니다.</p>
             <Trouble
               problem={<p className="pd-p">차단 기록은 TTL로 지웁니다. 그런데 기록이 남아 있는지로 차단 여부를 판정하면, 10분이 지나도 기록이 지워지기 전까지 사용자가 계속 막힐 수 있었습니다.</p>}
-              cause={<p className="pd-p">DynamoDB의 TTL 삭제는 만료 시각에 바로 일어나지 않습니다.</p>}
+              cause={<>
+                <p className="pd-p">DynamoDB의 TTL은 정해진 시각에 항목을 지우는 예약이 아닙니다. 만료 시각이 지난 항목을 DynamoDB가 백그라운드에서 나중에 지우고, 지워지기 전까지는 만료된 항목도 read와 write 작업의 대상이 됩니다.</p>
+                <p className="pp-source">출처: <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ttl-expired-items.html" target="_blank" rel="noopener noreferrer">Amazon DynamoDB Developer Guide, Working with expired items and time to live (TTL) ↗</a></p>
+              </>}
               fix={<p className="pd-p">차단 여부는 기록이 남아 있는지가 아니라, 읽을 때 차단 종료 시각과 현재 시각을 비교해 판정했습니다.</p>}
             />
 
             <Limits
               items={[
-                '이전 토큰을 잠시 받아 주는 유예 구간은 두지 않았습니다. 그래서 동시에 갱신한 요청 가운데 늦은 쪽은 세션 만료 응답을 받습니다. 유예 구간 동안 이전 토큰이 유효하면 그만큼 탈취 탐지가 느슨해지기 때문에 이 방식을 택했습니다.',
+                '동시 갱신 경합을 피하는 흔한 방법인 유예 구간(이전 토큰을 잠시 더 받아 주는 구간)은 두지 않았습니다. 그래서 동시에 갱신한 요청 가운데 늦은 쪽은 세션 만료 응답을 받습니다. 유예 구간 동안 이전 토큰이 유효하면 그만큼 탈취 탐지가 느슨해지기 때문에 이 방식을 택했습니다.',
                 '실패 카운터는 판정과 증가가 분리되어 있어 동시 요청에서 횟수가 조금 어긋날 수 있습니다. 목적이 무차별 대입 공격의 완화라서 완벽한 분산 정합보다 단순한 구조를 택했습니다.',
               ]}
             />
