@@ -731,7 +731,8 @@ html.modal-open #root > main,html.modal-open #root > .site-footer{transform:scal
   .pd-metric-v{font-size:var(--fs-h3)}
   .pd-metric-notes div{flex-direction:column;gap:0}
   .flow-step + .flow-step::before{content:"↓";left:50%;top:-18px;margin:0 0 0 -6px}
-  .flow-loop{grid-row:auto;grid-column:auto;height:auto;margin:0;border:none}
+  /* 한 열에서는 되돌아가는 흐름을 마지막 단계 아래가 아니라, 흐름이 시작되는 단계(from) 바로 아래 줄에 둔다 */
+  .flow-loop{grid-row:var(--loop-end);grid-column:auto;height:auto;margin:-10px 0 0;border:none}
   .flow-loop::before{display:none}
   .flow-loop span{position:static;transform:none;margin:0;white-space:normal}
   .flow-loop span::before{content:"↩ "}
