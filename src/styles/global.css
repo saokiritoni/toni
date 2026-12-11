@@ -72,6 +72,11 @@ html.theme-switching *,html.theme-switching *::before,html.theme-switching *::af
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 /* 페이지 안 이동은 src/lib/scroll.ts 가 맡는다. 여기서 smooth 를 켜면 그 스크롤이 매 프레임 다시 늦춰진다 */
 html{-webkit-text-size-adjust:100%}
+/* 모달이 열리면 antd 가 body 를 overflow:hidden 으로 잠가 스크롤바가 사라진다. 그러면 화면 폭이 스크롤바만큼 넓어져
+   고정 헤더가 옆으로 밀린다. 스크롤바 자리를 늘 남겨 두어 화면 폭을 그대로 두고,
+   antd 가 그 폭을 메우려고 body 에 넣는 width:calc(100% - 스크롤바) 는 무른다(자리가 이미 남아 있어 두 번 줄어든다) */
+html{scrollbar-gutter:stable}
+html:root body{width:auto}
 body{
   background-color:var(--bg);
   color:var(--text);font-family:var(--f-body);
