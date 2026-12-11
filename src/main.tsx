@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import App from './App'
 import AntdTheme from './theme/AntdTheme'
 import { ThemeModeProvider } from './theme/ThemeContext'
@@ -15,5 +16,6 @@ createRoot(document.getElementById('root')!).render(
         <App />
       </AntdTheme>
     </ThemeModeProvider>
+    <Analytics />
   </StrictMode>,
 )
